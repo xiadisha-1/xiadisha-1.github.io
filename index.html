@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 提示詞生成器｜夏蒂紗專用版（會員版）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a0f22'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='900' text-anchor='middle' fill='url(%23g)' font-family='sans-serif'%3EAI%3C/text%3E%3C/svg%3E">
+<meta name="description" content="夏蒂紗 AI 提示詞生成器會員版：登入會員、經開通後使用，產生逼真寫實、無 AI 感的圖像與影片提示詞。">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(34,211,238,.20), transparent 60%),
+      radial-gradient(800px 520px at -10% 10%, rgba(167,139,250,.18), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(59,130,246,.14), transparent 60%),
+      linear-gradient(160deg, #05070f 0%, #0a0f22 45%, #0d0a1f 100%);
+    background-attachment: fixed;
+    color: #e8ecf8;
+    min-height: 100vh;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 18px 16px 110px; }
+  .brand { text-align: center; padding: 18px 0 6px; }
+  .brand .logo {
+    font-size: 30px; font-weight: 900; letter-spacing: .14em;
+    background: linear-gradient(92deg, #7dd3fc 0%, #22d3ee 30%, #a78bfa 65%, #f0abfc 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 0 34px rgba(34,211,238,.25);
+  }
+  .brand .sub { margin-top: 4px; font-size: 14px; color: #9fb0d8; letter-spacing: .3em; }
+  .brand .tag { margin-top: 8px; font-size: 13px; color: #7e8fb8; }
+  .card {
+    background: linear-gradient(165deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
+    border: 1px solid rgba(125,211,252,.18);
+    border-radius: 18px;
+    padding: 20px 18px;
+    margin-top: 18px;
+    box-shadow: 0 18px 44px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+    backdrop-filter: blur(8px);
+  }
+  .card h2 { margin: 0 0 6px; font-size: 20px; }
+  .card p { margin: 6px 0; color: #b9c6e6; font-size: 15px; }
+  .hidden { display: none !important; }
+  label.field { display: block; margin: 14px 0 6px; font-size: 15px; font-weight: 700; color: #cfe3ff; }
+  label.field .hint { font-weight: 400; font-size: 13px; color: #8496c2; margin-left: 6px; }
+  .pw-wrap { position: relative; }
+  .pw-wrap input { padding-right: 52px !important; }
+  .pw-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 22px; cursor: pointer; padding: 6px; line-height: 1; }
+  input[type="email"], input[type="password"], input[type="text"], select, textarea {
+    width: 100%; min-height: 50px; padding: 12px 14px;
+    font-size: 16px; color: #eef2ff;
+    background: rgba(8,12,28,.72);
+    border: 1px solid rgba(125,211,252,.28);
+    border-radius: 12px; outline: none;
+  }
+  textarea { min-height: 84px; resize: vertical; line-height: 1.5; }
+  input:focus, select:focus, textarea:focus { border-color: #22d3ee; box-shadow: 0 0 0 3px rgba(34,211,238,.22); }
+  select { appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%237dd3fc' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+  select option, select optgroup { color: #111; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 52px; padding: 12px 22px; border: 0; border-radius: 14px;
+    font-size: 17px; font-weight: 800; cursor: pointer; color: #04121f;
+    background: linear-gradient(92deg, #22d3ee, #818cf8 60%, #c084fc);
+    box-shadow: 0 10px 26px rgba(56,150,248,.35);
+    width: 100%;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn[disabled] { opacity: .55; pointer-events: none; }
+  .btn.ghost {
+    background: rgba(255,255,255,.06); color: #cfe3ff;
+    border: 1px solid rgba(125,211,252,.35); box-shadow: none;
+    font-size: 15px; min-height: 48px;
+  }
+  .btn.small { width: auto; min-height: 44px; padding: 8px 16px; font-size: 15px; border-radius: 11px; }
+  .btn.danger { background: linear-gradient(92deg,#fb7185,#f43f5e); color: #fff; }
+  .tabs { display: flex; gap: 8px; margin: 6px 0 4px; }
+  .tabs button {
+    flex: 1; min-height: 48px; border-radius: 12px; cursor: pointer;
+    border: 1px solid rgba(125,211,252,.3); background: rgba(255,255,255,.04);
+    color: #b9c6e6; font-size: 16px; font-weight: 700;
+  }
+  .tabs button.active { background: linear-gradient(92deg, rgba(34,211,238,.28), rgba(167,139,250,.28)); color: #fff; border-color: #22d3ee; }
+  .msg { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 15px; display: none; word-break: break-word; }
+  .msg.err { display: block; background: rgba(244,63,94,.14); border: 1px solid rgba(251,113,133,.5); color: #fecdd3; }
+  .msg.ok  { display: block; background: rgba(52,211,153,.13); border: 1px solid rgba(52,211,153,.5); color: #a7f3d0; }
+  .linkrow { text-align: center; margin-top: 14px; font-size: 15px; }
+  .linkrow a { color: #7dd3fc; text-decoration: none; font-weight: 700; padding: 8px 6px; display: inline-block; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 14px; padding: 12px 14px; border-radius: 14px;
+    background: rgba(255,255,255,.045); border: 1px solid rgba(125,211,252,.18);
+    font-size: 14px; color: #b9c6e6; flex-wrap: wrap;
+  }
+  .topbar .who { word-break: break-all; }
+  .topbar .who b { color: #fff; }
+  .navtabs { display: flex; gap: 8px; margin-top: 14px; }
+  .navtabs button {
+    flex: 1; min-height: 50px; border-radius: 13px; cursor: pointer;
+    border: 1px solid rgba(125,211,252,.3); background: rgba(255,255,255,.04);
+    color: #b9c6e6; font-size: 16px; font-weight: 800;
+  }
+  .navtabs button.active { background: linear-gradient(92deg, rgba(34,211,238,.3), rgba(167,139,250,.3)); color: #fff; border-color: #22d3ee; }
+  details.sec {
+    margin-top: 14px; border: 1px solid rgba(125,211,252,.16); border-radius: 16px;
+    background: rgba(255,255,255,.032); overflow: hidden;
+  }
+  details.sec > summary {
+    list-style: none; cursor: pointer; padding: 16px 18px; min-height: 54px;
+    font-size: 17px; font-weight: 800; color: #e6efff;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  details.sec > summary::-webkit-details-marker { display: none; }
+  details.sec > summary .chev { color: #7dd3fc; font-size: 14px; transition: transform .2s; }
+  details.sec[open] > summary .chev { transform: rotate(180deg); }
+  details.sec .body { padding: 2px 18px 20px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .chip {
+    min-height: 42px; padding: 9px 15px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(125,211,252,.32); background: rgba(255,255,255,.04);
+    color: #c4d3f2; font-size: 15px; font-weight: 600; user-select: none;
+  }
+  .chip.on {
+    background: linear-gradient(92deg, rgba(34,211,238,.85), rgba(129,140,248,.85));
+    color: #04121f; border-color: transparent; font-weight: 800;
+    box-shadow: 0 6px 18px rgba(56,150,248,.35);
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+  .stickybar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(5,7,15,0), rgba(5,7,15,.92) 38%);
+  }
+  .stickybar .inner { max-width: 760px; margin: 0 auto; }
+  .out-meta { font-size: 14px; color: #9fb0d8; margin: 4px 0 10px; word-break: break-word; }
+  textarea.out { min-height: 190px; font-size: 15px; background: rgba(4,8,20,.85); }
+  pre.explain {
+    white-space: pre-wrap; word-break: break-word; font-size: 14px; color: #b9c6e6;
+    background: rgba(4,8,20,.6); border: 1px solid rgba(125,211,252,.15);
+    border-radius: 12px; padding: 14px; margin-top: 12px;
+    font-family: inherit;
+  }
+  .shotcard { margin-top: 14px; border: 1px solid rgba(125,211,252,.18); border-radius: 14px; padding: 14px; background: rgba(255,255,255,.03); }
+  .shotcard h3 { margin: 0 0 8px; font-size: 16px; color: #cfe3ff; }
+  .member {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px; margin-top: 10px; border-radius: 14px;
+    border: 1px solid rgba(125,211,252,.16); background: rgba(255,255,255,.035);
+    flex-wrap: wrap;
+  }
+  .member .info { min-width: 0; flex: 1 1 200px; }
+  .member .email { font-weight: 800; color: #fff; word-break: break-all; font-size: 16px; }
+  .member .meta { font-size: 13px; color: #8496c2; margin-top: 2px; }
+  .member .paysel { padding: 8px 10px; border-radius: 10px; background: #101a33; color: #fff; border: 1px solid rgba(125,211,252,.4); font-size: 15px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; margin-left: 8px; vertical-align: 2px; }
+  .badge.ok { background: rgba(52,211,153,.2); color: #6ee7b7; border: 1px solid rgba(52,211,153,.5); }
+  .badge.wait { background: rgba(251,191,36,.16); color: #fcd34d; border: 1px solid rgba(251,191,36,.5); }
+  .badge.owner { background: rgba(167,139,250,.22); color: #c4b5fd; border: 1px solid rgba(167,139,250,.55); }
+  .spinner {
+    width: 44px; height: 44px; margin: 26px auto 10px; border-radius: 50%;
+    border: 4px solid rgba(125,211,252,.2); border-top-color: #22d3ee;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .center { text-align: center; }
+  .toast {
+    position: fixed; left: 50%; bottom: 104px; transform: translateX(-50%) translateY(16px);
+    background: rgba(10,18,38,.95); color: #a7f3d0; border: 1px solid rgba(52,211,153,.55);
+    padding: 11px 20px; border-radius: 999px; font-size: 15px; font-weight: 800;
+    opacity: 0; pointer-events: none; transition: all .25s; z-index: 60; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .footer { text-align: center; color: #5f7099; font-size: 13px; margin-top: 26px; line-height: 1.7; }
+  .switchrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+  .switchrow .lab { font-size: 16px; font-weight: 800; color: #e6efff; }
+  .switchrow .desc { font-size: 13px; color: #8496c2; font-weight: 400; margin-top: 2px; }
+  .switch { position: relative; width: 60px; height: 34px; flex: 0 0 auto; }
+  .switch input { opacity: 0; width: 100%; height: 100%; position: absolute; margin: 0; cursor: pointer; z-index: 2; }
+  .switch .track { position: absolute; inset: 0; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(125,211,252,.3); transition: .2s; }
+  .switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #cbd5f5; transition: .2s; }
+  .switch input:checked + .track { background: linear-gradient(92deg,#22d3ee,#818cf8); }
+  .switch input:checked + .track::after { left: 29px; background: #fff; }
+
+  /* 高端未來科技層次升級 */
+  body::before { content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+    background:
+      radial-gradient(1000px 600px at 80% -10%, rgba(34,211,238,.28), transparent 60%),
+      radial-gradient(900px 620px at 0% 20%, rgba(168,85,247,.24), transparent 60%),
+      radial-gradient(800px 560px at 50% 115%, rgba(59,130,246,.20), transparent 60%),
+      linear-gradient(155deg,#03040a 0%,#070b1d 42%,#0b0620 78%,#05070f 100%); }
+  body::after { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+    background-image:linear-gradient(rgba(125,211,252,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.05) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);
+            mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%); }
+  .brand { padding:30px 0 10px; }
+  .brand .logo { font-size:clamp(32px,7vw,46px); letter-spacing:.18em; filter:drop-shadow(0 0 22px rgba(34,211,238,.45)); }
+  .brand .sub { letter-spacing:.55em; color:#a5c8ff; }
+  .card { position:relative; border-radius:22px; padding:24px 20px;
+    background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.025) 55%,rgba(34,211,238,.05));
+    border:1px solid rgba(125,211,252,.30);
+    box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset,0 1px 0 rgba(255,255,255,.12) inset,0 0 42px rgba(34,211,238,.08);
+    backdrop-filter:blur(14px); }
+  .card::before { content:""; position:absolute; left:22px; right:22px; top:0; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(125,211,252,.85),rgba(192,132,252,.85),transparent); }
+  .card h2 { font-size:22px; letter-spacing:.06em;
+    background:linear-gradient(92deg,#fff,#a5d8ff 55%,#d8b4fe); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .btn { border-radius:16px; letter-spacing:.08em;
+    background:linear-gradient(92deg,#06b6d4,#6366f1 55%,#a855f7);
+    box-shadow:0 14px 34px rgba(99,102,241,.45),0 0 24px rgba(34,211,238,.25),inset 0 1px 0 rgba(255,255,255,.35); }
+  .tabs button,.navtabs button { border-radius:14px; background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02)); }
+  .tabs button.active,.navtabs button.active { background:linear-gradient(92deg,rgba(34,211,238,.38),rgba(168,85,247,.38));
+    box-shadow:0 8px 24px rgba(56,150,248,.35),inset 0 1px 0 rgba(255,255,255,.25); }
+  details.sec { border-radius:18px; background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.018));
+    border-color:rgba(125,211,252,.24); box-shadow:0 14px 36px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07); }
+  .chip { background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02)); }
+  .chip.on { box-shadow:0 8px 22px rgba(56,150,248,.45),0 0 16px rgba(34,211,238,.30); }
+  input[type="email"],input[type="password"],input[type="text"],select,textarea {
+    background:linear-gradient(165deg,rgba(13,20,44,.88),rgba(6,10,26,.88)); border-color:rgba(125,211,252,.38);
+    box-shadow:inset 0 2px 8px rgba(0,0,0,.45); }
+  .topbar { background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+    box-shadow:0 12px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.09); }
+  .member { background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.02)) !important; }
+
+  /* 立體感強化 */
+  .wrap { perspective:1200px; }
+  .card { transform:translateZ(0); transition:transform .35s ease, box-shadow .35s ease;
+    box-shadow:0 30px 70px rgba(0,0,0,.62),0 12px 28px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.04) inset,0 1px 0 rgba(255,255,255,.16) inset,0 -18px 34px rgba(34,211,238,.06) inset,0 0 54px rgba(34,211,238,.10); }
+  @media (hover:hover) { .card:hover { transform:translateY(-3px) rotateX(1.2deg);
+    box-shadow:0 42px 90px rgba(0,0,0,.68),0 18px 36px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.18) inset,0 0 70px rgba(99,102,241,.20); } }
+  .brand .logo { filter:drop-shadow(0 2px 0 rgba(8,47,73,.9)) drop-shadow(0 6px 14px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(34,211,238,.55)); }
+  .btn { transform:translateY(0); transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 6px 0 rgba(49,46,129,.85),0 18px 38px rgba(99,102,241,.5),0 0 28px rgba(34,211,238,.28),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 16px rgba(0,0,0,.22); }
+  .btn:active { transform:translateY(4px); box-shadow:0 2px 0 rgba(49,46,129,.85),0 10px 24px rgba(99,102,241,.45),inset 0 1px 0 rgba(255,255,255,.35); }
+  .chip { box-shadow:0 4px 0 rgba(2,6,23,.65),0 10px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14); transition:transform .12s ease; }
+  .chip:active { transform:translateY(3px); box-shadow:0 1px 0 rgba(2,6,23,.65),0 6px 14px rgba(0,0,0,.35); }
+  .chip.on { box-shadow:0 4px 0 rgba(30,27,75,.8),0 12px 26px rgba(56,150,248,.5),0 0 20px rgba(34,211,238,.35),inset 0 1px 0 rgba(255,255,255,.4); }
+  details.sec { box-shadow:0 20px 44px rgba(0,0,0,.5),0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.10); }
+  .tabs button,.navtabs button { box-shadow:0 5px 0 rgba(2,6,23,.6),0 12px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12); }
+  .tabs button.active,.navtabs button.active { box-shadow:0 5px 0 rgba(30,27,75,.75),0 14px 30px rgba(56,150,248,.42),inset 0 1px 0 rgba(255,255,255,.28); }
+  input[type="email"],input[type="password"],input[type="text"],select,textarea {
+    box-shadow:inset 0 3px 10px rgba(0,0,0,.6),inset 0 -1px 0 rgba(125,211,252,.18),0 1px 0 rgba(255,255,255,.05); }
+
+  /* C4D＋OC 渲染質感 */
+  .brand { position:relative; }
+  .brand::before { content:""; position:absolute; left:50%; top:-6px; width:120px; height:120px; transform:translateX(-50%);
+    border-radius:50%; z-index:-1; opacity:.85;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(125,211,252,.55) 26%,rgba(99,102,241,.45) 52%,rgba(168,85,247,.28) 74%,transparent 78%);
+    filter:blur(2px) drop-shadow(0 24px 34px rgba(99,102,241,.45)); }
+  .card { background:
+      radial-gradient(520px 220px at 18% -8%,rgba(255,255,255,.16),transparent 60%),
+      radial-gradient(460px 240px at 92% 0%,rgba(34,211,238,.14),transparent 62%),
+      linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 52%,rgba(99,102,241,.07)); }
+  .btn { position:relative; overflow:hidden;
+    background:linear-gradient(180deg,#67e8f9 0%,#22d3ee 30%,#6366f1 68%,#9333ea 100%); }
+  .btn::after { content:""; position:absolute; left:4%; right:4%; top:3px; height:46%; border-radius:999px;
+    background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.05)); pointer-events:none; }
+  .chip.on { background:linear-gradient(180deg,#a5f3fc,#38bdf8 42%,#818cf8 100%); }
+  .tabs button.active,.navtabs button.active {
+    background:linear-gradient(180deg,rgba(103,232,249,.55),rgba(99,102,241,.45) 70%,rgba(168,85,247,.45)); }
+  details.sec > summary { background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.015)); }
+  .shotcard,.member { background:radial-gradient(340px 140px at 12% -10%,rgba(255,255,255,.13),transparent 60%),linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02)) !important; }
+
+  /* 機器人逼真背景圖 */
+  body::before { background:
+      linear-gradient(180deg,rgba(3,4,10,.42),rgba(3,4,10,.72) 55%,rgba(3,4,10,.92)),
+      url("bg-robot.jpg?v=20261220b") center top / cover no-repeat; }
+
+  /* 乳白色明亮主題 */
+  :root { --text:#17233f; --muted:#5b6b8c; --line:rgba(56,120,200,.28); --panel:rgba(255,255,255,.78); }
+  body { color:#17233f; background:#f6f3ec; }
+  body::before { background:
+      linear-gradient(180deg,rgba(250,247,240,.30),rgba(250,247,240,.66) 55%,rgba(250,247,240,.94)),
+      url("bg-robot.jpg?v=20261220b") center top / cover no-repeat; }
+  body::after { opacity:.28; }
+  .brand .sub { color:#3b5b8f; }
+  .card { background:radial-gradient(520px 220px at 18% -8%,rgba(255,255,255,.95),transparent 60%),
+      linear-gradient(165deg,rgba(255,255,255,.88),rgba(255,255,255,.62) 55%,rgba(219,234,254,.55));
+    border-color:rgba(125,180,240,.55);
+    box-shadow:0 30px 70px rgba(90,120,180,.28),0 12px 28px rgba(90,120,180,.18),inset 0 1px 0 rgba(255,255,255,.95),0 0 54px rgba(125,211,252,.18); }
+  .card h2 { background:linear-gradient(92deg,#0f2a5c,#2563eb 55%,#9333ea); -webkit-background-clip:text; background-clip:text; }
+  .card p,.hint,.note,.muted { color:#5b6b8c !important; }
+  label,.sec summary,.chip,.tabs button,.navtabs button,.member { color:#17233f; }
+  details.sec { background:linear-gradient(165deg,rgba(255,255,255,.82),rgba(255,255,255,.55));
+    border-color:rgba(125,180,240,.5); box-shadow:0 20px 44px rgba(90,120,180,.22),inset 0 1px 0 rgba(255,255,255,.9); }
+  details.sec > summary { background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.4)); }
+  .chip { background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(240,246,255,.75));
+    border-color:rgba(125,180,240,.55); box-shadow:0 4px 0 rgba(148,180,225,.55),0 10px 20px rgba(90,120,180,.18),inset 0 1px 0 #fff; }
+  .chip.on { color:#fff; }
+  .tabs button,.navtabs button { background:linear-gradient(165deg,rgba(255,255,255,.9),rgba(240,246,255,.7));
+    border-color:rgba(125,180,240,.5); box-shadow:0 5px 0 rgba(148,180,225,.5),0 12px 24px rgba(90,120,180,.18),inset 0 1px 0 #fff; }
+  .tabs button.active,.navtabs button.active { color:#fff; }
+  input[type="email"],input[type="password"],input[type="text"],select,textarea {
+    background:linear-gradient(165deg,rgba(255,255,255,.96),rgba(244,248,255,.92)); color:#17233f;
+    border-color:rgba(125,180,240,.6); box-shadow:inset 0 3px 10px rgba(90,120,180,.16),0 1px 0 #fff; }
+  .topbar { background:linear-gradient(165deg,rgba(255,255,255,.9),rgba(255,255,255,.6));
+    box-shadow:0 12px 32px rgba(90,120,180,.22),inset 0 1px 0 #fff; color:#17233f; }
+  .member,.shotcard { background:linear-gradient(165deg,rgba(255,255,255,.9),rgba(244,248,255,.65)) !important; }
+  .btn { color:#fff; }
+  .ghost { color:#2563eb !important; }
+  a { color:#2563eb; }
+
+  /* 院長人像高級CG背景 */
+  body::before { background:
+      linear-gradient(180deg,rgba(250,247,240,.05),rgba(250,247,240,.38) 48%,rgba(250,247,240,.88) 78%,rgba(250,247,240,.96)),
+      url("bg-robot.jpg?v=20261220b") center top / cover no-repeat; }
+  .brand { display:none; }
+  .wrap { padding-top:min(58vh,520px); }
+
+  /* 文字改黑色 */
+  body,.card,.card p,.hint,.note,.muted,label,.sec summary,.chip,.tabs button,.navtabs button,.member,.topbar,
+  input[type="email"],input[type="password"],input[type="text"],select,textarea { color:#000 !important; }
+  .card h2 { background:none; -webkit-background-clip:initial; background-clip:initial; color:#000 !important; }
+  .brand .sub { color:#000 !important; }
+  a,.ghost { color:#000 !important; }
+  .chip.on,.tabs button.active,.navtabs button.active,.btn { color:#fff !important; }
+  ::placeholder { color:#444 !important; }
+
+  /* 文字改金色 */
+  body,.card,.card p,.hint,.note,.muted,label,.sec summary,.chip,.tabs button,.navtabs button,.member,.topbar,
+  input[type="email"],input[type="password"],input[type="text"],select,textarea { color:#7a5200 !important; }
+  .card h2 { background:linear-gradient(92deg,#7a5200,#b8860b 45%,#d4af37 70%,#8a5a00);
+    -webkit-background-clip:text; background-clip:text; color:transparent !important; }
+  .brand .sub,a,.ghost { color:#8a5a00 !important; }
+  .chip.on,.tabs button.active,.navtabs button.active,.btn { color:#fff !important; }
+  ::placeholder { color:#a67c2e !important; }
+
+  /* 金色加強版 */
+  body,.card,.card p,.hint,.note,.muted,label,.sec summary,.chip,.tabs button,.navtabs button,.member,.topbar,
+  input[type="email"],input[type="password"],input[type="text"],select,textarea { color:#8a5f00 !important; font-weight:600; }
+  .btn { background:linear-gradient(180deg,#ffe9a8,#f5c542 45%,#d4a017 100%) !important; color:#4a3200 !important;
+    box-shadow:0 6px 0 rgba(122,82,0,.75),0 18px 38px rgba(212,160,23,.45),inset 0 1px 0 rgba(255,255,255,.8) !important; }
+  .chip.on,.tabs button.active,.navtabs button.active {
+    background:linear-gradient(180deg,#ffe9a8,#f5c542 55%,#d4a017) !important; color:#4a3200 !important; }
+  .chip,.tabs button,.navtabs button { border-color:rgba(212,160,23,.75) !important; }
+
+  /* 高端金箔質感定版 */
+  .card { border:1px solid rgba(196,154,42,.65) !important;
+    box-shadow:0 34px 80px rgba(120,90,20,.26),0 12px 30px rgba(120,90,20,.16),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,240,200,.55),0 0 60px rgba(212,175,55,.20) !important; }
+  .card::before { background:linear-gradient(90deg,transparent,#d4af37,#fff2c4,#d4af37,transparent) !important; height:2px; }
+  .card h2 { letter-spacing:.14em; font-weight:900; }
+  details.sec { border:1px solid rgba(196,154,42,.55) !important;
+    box-shadow:0 22px 48px rgba(120,90,20,.20),inset 0 1px 0 #fff !important; }
+  details.sec > summary { letter-spacing:.08em; font-weight:800; }
+  .chip { background:linear-gradient(180deg,#fffdf6,#fdf3d8) !important; }
+  input[type="email"],input[type="password"],input[type="text"],select,textarea {
+    border:1px solid rgba(196,154,42,.65) !important; }
+  input:focus,select:focus,textarea:focus { outline:2px solid rgba(212,175,55,.55); outline-offset:1px; }
+  .topbar { border:1px solid rgba(196,154,42,.55); }
+  .btn { letter-spacing:.14em; font-weight:900; }
+
+  /* 金色立體感定版 */
+  .card h2 { filter:drop-shadow(0 1px 0 #fff6d8) drop-shadow(0 3px 2px rgba(122,82,0,.45)) drop-shadow(0 8px 14px rgba(122,82,0,.25)); }
+  .btn { box-shadow:0 7px 0 #8a5f00,0 14px 0 rgba(122,82,0,.35),0 26px 44px rgba(160,110,10,.45),inset 0 2px 0 rgba(255,255,255,.9),inset 0 -10px 18px rgba(122,82,0,.35) !important; }
+  .btn:active { transform:translateY(5px); box-shadow:0 2px 0 #8a5f00,0 16px 30px rgba(160,110,10,.4),inset 0 2px 0 rgba(255,255,255,.8) !important; }
+  .chip,.tabs button,.navtabs button { box-shadow:0 5px 0 rgba(160,110,10,.55),0 14px 26px rgba(120,90,20,.22),inset 0 1px 0 #fff !important; }
+  .chip:active,.tabs button:active,.navtabs button:active { transform:translateY(4px); box-shadow:0 1px 0 rgba(160,110,10,.55),0 8px 16px rgba(120,90,20,.2) !important; }
+  .chip.on,.tabs button.active,.navtabs button.active { box-shadow:0 5px 0 #8a5f00,0 16px 32px rgba(212,160,23,.5),inset 0 2px 0 rgba(255,255,255,.85) !important; }
+  .card { transform:translateZ(0); }
+  details.sec { box-shadow:0 8px 0 rgba(196,154,42,.28),0 28px 54px rgba(120,90,20,.24),inset 0 1px 0 #fff !important; }
+
+  /* 夏蒂紗深藍金主題（2026-12-23）：系統配置與會員版相同，品牌視覺改深藍絲絨＋香檳金 */
+  body { background:#050f26 !important; color:#f3e5c0 !important; }
+  body::before { background:
+      radial-gradient(760px 420px at 12% -6%, rgba(212,175,55,.30), transparent 60%),
+      radial-gradient(680px 460px at 92% 4%, rgba(245,214,123,.16), transparent 62%),
+      radial-gradient(900px 620px at 50% 112%, rgba(30,64,175,.35), transparent 65%),
+      linear-gradient(165deg,#04102e 0%,#071a44 48%,#0a2456 78%,#050f26 100%) !important; }
+  body::after { opacity:.16 !important; }
+  .wrap { padding-top:26px !important; }
+  .brand { display:block !important; }
+  .brand .logo { font-size:40px !important;
+    background:linear-gradient(92deg,#f7e08b 0%,#e9c766 35%,#d4af37 62%,#fff2c4 100%) !important;
+    -webkit-background-clip:text !important; background-clip:text !important; color:transparent !important;
+    text-shadow:none !important; filter:drop-shadow(0 3px 10px rgba(212,175,55,.45)); }
+  .brand .sub { color:#e8d5a8 !important; }
+  .brand .tag { color:#c9b083 !important; }
+  body,.card,.card p,.hint,.note,.muted,label,.sec summary,.chip,.tabs button,.navtabs button,.member,.topbar,
+  input[type="email"],input[type="password"],input[type="text"],select,textarea { color:#f3e5c0 !important; }
+  .hint,.note,.muted,.card p { color:#d8c491 !important; }
+  .card { background:linear-gradient(165deg,rgba(13,32,74,.88),rgba(7,20,52,.82)) !important;
+    border:1px solid rgba(212,175,55,.55) !important;
+    box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,242,196,.25),0 0 54px rgba(212,175,55,.14) !important; }
+  .card h2 { background:linear-gradient(92deg,#f7e08b,#e9c766 50%,#d4af37) !important;
+    -webkit-background-clip:text !important; background-clip:text !important; color:transparent !important;
+    filter:drop-shadow(0 2px 6px rgba(212,175,55,.35)) !important; }
+  details.sec { background:linear-gradient(165deg,rgba(13,32,74,.82),rgba(7,20,52,.78)) !important;
+    border:1px solid rgba(212,175,55,.45) !important;
+    box-shadow:0 22px 48px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,242,196,.18) !important; }
+  details.sec > summary { background:linear-gradient(180deg,rgba(255,242,196,.10),rgba(255,242,196,.02)) !important; }
+  .chip,.tabs button,.navtabs button { background:linear-gradient(165deg,rgba(20,44,96,.92),rgba(10,26,62,.92)) !important;
+    border-color:rgba(212,175,55,.55) !important;
+    box-shadow:0 5px 0 rgba(90,64,8,.65),0 14px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,242,196,.25) !important; }
+  .chip.on,.tabs button.active,.navtabs button.active {
+    background:linear-gradient(180deg,#ffe9a8,#f5c542 55%,#d4a017) !important; color:#4a3200 !important; }
+  input[type="email"],input[type="password"],input[type="text"],select,textarea {
+    background:linear-gradient(165deg,rgba(6,16,42,.92),rgba(9,24,58,.92)) !important;
+    border:1px solid rgba(212,175,55,.55) !important;
+    box-shadow:inset 0 3px 10px rgba(0,0,0,.45),0 1px 0 rgba(255,242,196,.15) !important; }
+  ::placeholder { color:#a68d55 !important; }
+  .topbar { background:linear-gradient(165deg,rgba(13,32,74,.92),rgba(7,20,52,.88)) !important;
+    border:1px solid rgba(212,175,55,.5) !important; }
+  .member,.shotcard { background:linear-gradient(165deg,rgba(16,38,86,.9),rgba(8,22,56,.9)) !important; }
+  a,.ghost { color:#f0c75e !important; }
+  .spinner { border-top-color:#e9c766 !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo">夏蒂紗</div>
+    <div class="sub">AI 提示詞生成器・夏蒂紗專用版</div>
+    <div class="tag">逼真寫實・完全沒有 AI 感・專業平面設計師＋專業平面攝影師品質</div>
+  </div>
+
+  <!-- 載入中 -->
+  <section id="view-loading" class="card center">
+    <div class="spinner"></div>
+    <p>載入中，請稍候…</p>
+  </section>
+
+  <!-- 尚未完成設定 -->
+  <section id="view-setup" class="card hidden">
+    <h2>尚未完成設定</h2>
+    <p>這個網站還沒有接上會員系統，所以現在還不能註冊或登入。</p>
+    <p>站長請依照部署包裡的 <b>README_部署步驟.md</b> 完成設定：建立 Supabase 專案、執行建表腳本，再把 Project URL 與 anon key 填入本頁檔案頂部的設定區，重新部署後即可使用。</p>
+    <p>會員請稍候，等站長通知連結開通後再註冊。</p>
+  </section>
+
+  <!-- 連線錯誤 -->
+  <section id="view-error" class="card hidden">
+    <h2>連線出了問題</h2>
+    <p id="error-text">無法連上會員系統，請檢查網路後重新整理頁面。</p>
+    <button class="btn" type="button" onclick="location.reload()">重新整理</button>
+  </section>
+
+  <!-- 登入 / 註冊 / 忘記密碼 -->
+  <section id="view-auth" class="card hidden">
+    <h2 id="auth-title">會員登入</h2>
+    <p>必須登入會員才可使用。還沒有帳號請先註冊，註冊後由站長開通權限即可使用。</p>
+    <div class="tabs" role="tablist">
+      <button type="button" id="tab-login" class="active">登入</button>
+      <button type="button" id="tab-register">註冊</button>
+    </div>
+    <form id="auth-form" autocomplete="on">
+      <div id="auth-name-wrap" class="hidden">
+        <label class="field" for="auth-name">姓名<span class="hint">必填，站長開通時分辨身分用</span></label>
+        <input type="text" id="auth-name" autocomplete="name" placeholder="請輸入你的姓名">
+      </div>
+      <label class="field" for="auth-email">Email</label>
+      <input type="email" id="auth-email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+      <label class="field" for="auth-password">密碼<span class="hint">至少 6 個字元</span></label>
+      <div class="pw-wrap"><input type="password" id="auth-password" autocomplete="current-password" placeholder="請輸入密碼" required><button type="button" class="pw-eye" data-pw="auth-password" aria-label="顯示或隱藏密碼">🙈</button></div>
+      <div style="height:16px"></div>
+      <button class="btn" type="submit" id="auth-submit">登入</button>
+    </form>
+    <div style="height:12px"></div>
+    <button class="btn" type="button" id="btn-google" style="background:#fff;color:#1f1f1f">使用 Google 登入</button>
+    <div class="linkrow"><a href="#" id="link-forgot">忘記密碼？</a></div>
+    <form id="forgot-form" class="hidden">
+      <label class="field" for="forgot-email">註冊 Email</label>
+      <input type="email" id="forgot-email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+      <div style="height:16px"></div>
+      <button class="btn" type="submit" id="forgot-submit">寄送重設密碼信到 Email</button>
+      <div style="height:16px"></div>
+      <div class="linkrow"><a href="#" id="link-back-login">回到登入</a></div>
+    </form>
+    <div class="msg" id="auth-msg" aria-live="polite"></div>
+  </section>
+
+  <!-- 重設密碼（從信件連結回來） -->
+  <section id="view-recovery" class="card hidden">
+    <h2>設定新密碼</h2>
+    <p>請輸入新密碼，設定完成後即可用新密碼登入。</p>
+    <form id="recovery-form">
+      <label class="field" for="recovery-password">新密碼<span class="hint">至少 6 個字元</span></label>
+      <div class="pw-wrap"><input type="password" id="recovery-password" autocomplete="new-password" placeholder="請輸入新密碼" required><button type="button" class="pw-eye" data-pw="recovery-password" aria-label="顯示或隱藏密碼">🙈</button></div>
+      <div style="height:16px"></div>
+      <button class="btn" type="submit" id="recovery-submit">設定新密碼</button>
+    </form>
+    <div class="msg" id="recovery-msg" aria-live="polite"></div>
+  </section>
+
+  <!-- 等待開通 -->
+  <section id="view-pending" class="card hidden center">
+    <h2>帳號等待開通</h2>
+    <p>你已註冊成功：<b id="pending-email" style="color:#fff"></b></p>
+    <p>目前權限尚未開通，生成器還不能使用。請通知站長開通你的帳號，開通後重新整理或按下方按鈕檢查即可進入。</p>
+    <div style="height:10px"></div>
+    <button class="btn" type="button" id="btn-recheck">檢查開通狀態</button>
+    <div style="height:10px"></div>
+    <button class="btn ghost" type="button" id="btn-pending-logout">登出</button>
+    <div class="msg" id="pending-msg" aria-live="polite"></div>
+  </section>
+
+  <!-- 主畫面（已開通會員） -->
+  <div id="view-app" class="hidden">
+    <div class="topbar">
+      <div class="who">登入中：<b id="who-email"></b><span id="who-badge"></span></div>
+      <button class="btn ghost small" type="button" id="btn-logout">登出</button>
+    </div>
+    <div class="navtabs" id="navtabs">
+      <button type="button" id="nav-gen" class="active">提示詞生成器</button>
+      <button type="button" id="nav-admin" class="hidden">會員管理</button>
+    </div>
+
+    <!-- 生成器 -->
+    <div id="panel-gen"></div>
+
+    <!-- 會員管理（擁有人） -->
+    <section id="panel-admin" class="card hidden">
+      <h2>會員管理</h2>
+      <p>只有你（擁有人）可以開通或停用會員。會員註冊後會出現在下方，按「開通」後對方即可使用生成器。</p>
+      <button class="btn ghost" type="button" id="btn-refresh-members">重新整理名單</button>
+      <div class="msg" id="admin-msg" aria-live="polite"></div>
+      <div id="member-list"></div>
+    </section>
+  </div>
+
+  <div class="footer">
+    夏蒂紗 AI 提示詞生成器（會員版）<br>
+    系統製作人：王建榮　版權所有・翻印必究
+  </div>
+</div>
+
+<div class="stickybar hidden" id="stickybar">
+  <div class="inner"><button class="btn" type="button" id="btn-generate">產生提示詞</button></div>
+</div>
+<div class="toast" id="toast">已複製</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+/* ================================================================
+   ★★★ 站長設定區（部署前必填這兩個值）★★★
+   1. SUPABASE_URL：Supabase 專案的 Project URL
+      （Supabase 後台 → Project Settings → API → Project URL）
+   2. SUPABASE_ANON_KEY：Supabase 專案的 anon public key
+      （Supabase 後台 → Project Settings → API → anon public）
+   anon key 是公開金鑰，可以放在網站裡；
+   service_role key 絕對不可填在這裡、不可外流。
+   詳細步驟見部署包 README_部署步驟.md。
+   ================================================================ */
+const SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
+const SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_KEY";
+/* ================================================================ */
+</script><script>
+/* ================================================================
+AI 提示詞生成器 夏蒂紗專用版（公開會員版）
+生成器規格來源：local-ai-video-prompt skill（shot_architect.py）
+九層架構＋26 家影片模型轉譯＋20 家圖面模型＋寫實標準
+================================================================ */
+const DATA = {"STYLES":{"電影寫實":{"en":"cinematic realism, 35mm film","visual":"photorealistic cinematic film still, natural skin texture, 35mm film grain","light":"motivated natural lighting","grade":"teal-and-orange grade, subtle grain","negative":"cartoon, CGI, plastic skin"},"賽博龐克":{"en":"cyberpunk, neon-noir","visual":"neon-drenched cyberpunk city, rain reflections, holographic signage","light":"neon rim lighting, magenta and cyan practicals","grade":"high contrast neon grade","negative":"daylight, pastoral"},"武俠":{"en":"wuxia, wire-fu martial arts","visual":"wuxia martial arts film, flowing robes, bamboo forest","light":"misty backlight, golden dusk","grade":"muted greens, filmic","negative":"modern clothing, guns"},"恐怖驚悚":{"en":"horror thriller, dread atmosphere","visual":"horror thriller, deep shadows, unsettling negative space","light":"single-source cold light, heavy shadow","grade":"desaturated, crushed blacks","negative":"cheerful, bright daylight"},"日本動漫":{"en":"anime, cel-shaded","visual":"anime style, cel-shaded, clean linework, vibrant","light":"stylized anime lighting","grade":"saturated anime palette","negative":"photorealistic, 3d render"},"吉卜力風":{"en":"ghibli-inspired, hand-painted","visual":"hand-painted ghibli-inspired backgrounds, lush detail, warm","light":"soft painterly sunlight","grade":"warm pastoral palette","negative":"photorealistic, dark grim"},"港產片":{"en":"hong kong cinema, gritty urban","visual":"hong kong cinema grit, dense neon streets, humid night","light":"mixed neon and tungsten practicals","grade":"gritty high-contrast","negative":"suburban, clean minimal"},"紀錄片":{"en":"documentary realism, handheld","visual":"documentary realism, available light, unposed","light":"natural available light","grade":"neutral doc grade","negative":"staged, glamour"},"廣告質感":{"en":"commercial, high-key product lighting","visual":"premium commercial, flawless product, studio polish","light":"high-key softbox studio lighting","grade":"clean bright grade","negative":"grunge, grainy"},"MV":{"en":"music video, stylized cutting","visual":"stylized music video, bold looks, fashion energy","light":"dramatic colored gels","grade":"punchy stylized grade","negative":"static, dull"},"黑白默片":{"en":"film noir, monochrome","visual":"film noir monochrome, venetian blind shadows","light":"hard chiaroscuro single source","grade":"black and white, silver gelatin","negative":"color"},"復古80s":{"en":"retro 80s, VHS texture","visual":"retro 80s, VHS tracking lines, synthwave palette","light":"neon grid glow","grade":"VHS texture, magenta-cyan","negative":"modern minimal"},"奇幻史詩":{"en":"epic fantasy","visual":"epic fantasy, sweeping vistas, mythic scale","light":"golden mythic backlight","grade":"rich fantasy grade","negative":"urban modern"},"硬科幻":{"en":"hard sci-fi","visual":"hard sci-fi, functional spacecraft interiors, realistic physics","light":"cold panel lighting","grade":"steel blue grade","negative":"fantasy magic"},"水墨":{"en":"chinese ink wash","visual":"chinese ink wash painting, misty mountains, brush strokes","light":"diffuse misty light","grade":"ink monochrome with vermilion seal","negative":"photorealistic"},"台式懷舊":{"en":"taiwanese nostalgia, 80s taiwan street","visual":"taiwanese nostalgic street scene, old shop signs, warm tungsten, lived-in detail","light":"warm tungsten practicals, golden dusk","grade":"warm nostalgic grade, gentle grain","negative":"modern glass tower, futuristic"},"韓劇質感":{"en":"korean drama, soft romantic realism","visual":"korean drama realism, soft clean skin, elegant interiors, gentle romance","light":"soft diffused daylight, warm highlights","grade":"clean soft grade, pastel highlights","negative":"grunge, harsh shadow"},"法式浪漫":{"en":"french romance, parisian elegance","visual":"parisian romance, elegant streets, cafe terraces, soft golden light","light":"soft golden paris light","grade":"warm elegant grade","negative":"neon, gritty"},"美式西部":{"en":"american western, dusty frontier","visual":"american western, dusty frontier town, wide desert, worn leather","light":"harsh desert sun, long shadows","grade":"warm dusty grade","negative":"urban modern, neon"},"末日廢土":{"en":"post-apocalyptic wasteland","visual":"post-apocalyptic wasteland, rusted ruins, dust storms, survivors","light":"cold dusty light, heavy haze","grade":"desaturated rust grade","negative":"clean, bright, cheerful"},"蒸汽龐克":{"en":"steampunk, brass and gears","visual":"steampunk, brass gears, victorian machinery, warm copper glow","light":"warm brass practicals, smoky backlight","grade":"copper warm grade","negative":"modern minimal, neon"},"新海誠風":{"en":"makoto shinkai style, luminous sky","visual":"makoto shinkai inspired, luminous clouds, detailed sky, emotional light","light":"brilliant sky light, lens flare","grade":"vivid sky palette","negative":"photorealistic, dark grim"},"皮克斯3D":{"en":"pixar style 3d animation","visual":"pixar style 3d animation, expressive characters, warm stylized detail","light":"soft stylized studio light","grade":"warm animated palette","negative":"photorealistic, live action"},"極簡北歐":{"en":"scandinavian minimalism","visual":"scandinavian minimalism, clean lines, pale wood, calm space","light":"soft northern daylight","grade":"pale neutral grade","negative":"cluttered, saturated"},"日系小清新":{"en":"japanese fresh minimalism","visual":"japanese fresh minimalism, soft light, quiet streets, gentle everyday life","light":"soft overcast daylight","grade":"soft pastel grade","negative":"dramatic, dark"},"時尚大片":{"en":"high fashion editorial","visual":"high fashion editorial, bold poses, couture, studio glamour","light":"dramatic studio lighting, sculpted shadows","grade":"bold editorial grade","negative":"casual, dull"},"黏土動畫":{"en":"claymation, stop-motion","visual":"claymation stop-motion, visible fingerprints, handcrafted","light":"warm studio practicals","grade":"tactile warm grade","negative":"smooth CGI"},"地中海風":{"en":"mediterranean design, white walls, blue sea, terracotta","visual":"mediterranean style, sun-bleached white, azure sea, terracotta tiles","light":"bright mediterranean sunlight, warm and airy","grade":"sunny blue and white grade","negative":"dark, gloomy, cluttered"},"摩洛哥風":{"en":"moroccan design, mosaic tiles, lanterns, rich patterns","visual":"moroccan style, intricate zellige tiles, brass lanterns, bold patterns","light":"warm lantern glow, patterned shadows","grade":"warm amber and teal grade","negative":"minimal, plain, cold"},"印度寶萊塢":{"en":"bollywood design, vibrant colours, ornate gold, dramatic","visual":"bollywood style, saturated jewel colours, gold embroidery, dramatic flair","light":"rich warm stage lighting, golden glow","grade":"vivid saturated grade","negative":"muted, minimal, dull"},"非洲部落風":{"en":"african tribal design, bold geometric patterns, earth tones","visual":"african tribal style, bold geometry, mud cloth patterns, earthy warmth","light":"warm savanna sunlight, strong shadows","grade":"earthy ochre grade","negative":"cold, sterile, minimal"},"拉丁熱情風":{"en":"latin design, fiesta colours, tropical warmth, rhythmic","visual":"latin style, vivid fiesta colours, tropical plants, joyful energy","light":"golden tropical sunlight, warm and lively","grade":"warm vibrant grade","negative":"cold, muted, formal"},"英式古典":{"en":"british classic design, heritage, tweed, refined elegance","visual":"british classic style, heritage interiors, tweed and leather, understated luxury","light":"soft overcast daylight, gentle and refined","grade":"muted classic grade","negative":"flashy, neon, chaotic"},"義式奢華":{"en":"italian luxury design, milan fashion, marble and gold","visual":"italian luxury style, marble, gold accents, tailored elegance","light":"soft elegant window light, warm gold","grade":"rich warm luxury grade","negative":"cheap, cluttered, harsh"},"德式包浩斯":{"en":"bauhaus design, geometric, functional, bold primary colours","visual":"bauhaus style, clean geometry, functional forms, primary colour blocks","light":"clean even studio light","grade":"crisp geometric grade","negative":"ornate, messy, romantic"},"俄式華麗":{"en":"russian ornate design, imperial gold, baroque richness","visual":"russian ornate style, imperial gold, baroque detail, rich velvet","light":"warm candlelight glow, golden richness","grade":"deep gold and crimson grade","negative":"minimal, plain, cold"},"巴西森巴":{"en":"brazilian samba design, carnival colours, tropical rhythm","visual":"brazilian samba style, carnival colours, feathers and sequins, joyful motion","light":"bright carnival lighting, vivid and festive","grade":"vivid carnival grade","negative":"muted, formal, dull"},"澳洲衝浪":{"en":"australian surf design, beach culture, sun and ocean","visual":"australian surf style, beach, ocean blue, relaxed sun-bleached tones","light":"bright beach sunlight, fresh and open","grade":"sunny ocean grade","negative":"dark, formal, cluttered"},"阿拉伯沙漠風":{"en":"arabian desert design, dunes, gold and sand, exotic","visual":"arabian desert style, golden dunes, ornate arches, warm sand tones","light":"golden desert sunlight, long warm shadows","grade":"warm desert gold grade","negative":"cold, minimal, grey"}},"SHOTS":{"建立鏡頭":{"shot":"extreme wide shot","angle":"eye-level","move":"slow aerial push-in","purpose":"交代時空，建立世界"},"對話戲":{"shot":"medium shot","angle":"eye-level","move":"static with slight push-in","purpose":"文戲，承載對白與反應"},"情緒特寫":{"shot":"extreme close-up","angle":"eye-level","move":"slow push-in","purpose":"哭戲／震驚／決心，壓住觀眾呼吸"},"動作戲":{"shot":"full shot","angle":"eye-level","move":"dynamic tracking, handheld energy","purpose":"打鬥／追逐，動能優先"},"轉場":{"shot":"wide shot","angle":"eye-level","move":"whip pan","purpose":"場景銜接，零跳接"},"蒙太奇":{"shot":"series of quick close-ups","angle":"varied","move":"snap cuts","purpose":"時間流逝／意象疊加"},"回憶夢境":{"shot":"medium shot","angle":"eye-level","move":"slow drift, soft focus","purpose":"主觀時空，去飽和＋柔焦"},"產品特寫":{"shot":"close-up","angle":"slight low-angle","move":"slow orbit","purpose":"廣告／置入，產品靜止、運鏡給動感"}},"PERSONAS":{"創辦人":{"en":"a confident founder in her 40s, sleek black hair, tailored dark suit, calm authoritative presence","zh":"40多歲創辦人，俐落黑髮，深色剪裁西裝，沉穩有氣場"},"美容師":{"en":"a professional beautician in her 30s, neat tied hair, clean white uniform, gentle skilled hands","zh":"30多歲專業美容師，頭髮整齊束起，乾淨白色制服，手勢溫柔專業"},"講師":{"en":"a warm lecturer in his 40s, short neat hair, smart casual blazer, clear expressive gestures","zh":"40多歲講師，短髮整齊，休閒西裝外套，手勢清楚有感染力"},"新娘":{"en":"an elegant bride in her late 20s, soft updo, white wedding gown, radiant gentle smile","zh":"20多歲末新娘，柔美盤髮，白紗，笑容溫柔有光采"},"銀髮女士":{"en":"an elegant silver-haired woman in her 60s, graceful posture, pearl earrings, refined smile","zh":"60多歲銀髮女士，姿態優雅，珍珠耳環，笑容端莊"},"急診醫師":{"en":"an emergency doctor in her 30s, tied-back hair, scrubs and white coat, focused calm eyes","zh":"30多歲急診醫師，頭髮束起，刷手服加白袍，眼神專注冷靜"},"刑警":{"en":"a detective in his 40s, short hair, dark jacket, sharp observant eyes","zh":"40多歲刑警，短髮，深色外套，眼神銳利會觀察"},"律師":{"en":"a sharp lawyer in her 30s, sleek bob hair, tailored suit, confident poised stance","zh":"30多歲律師，俐落鮑伯頭，剪裁西裝，姿態自信沉穩"},"記者":{"en":"a field reporter in her 20s, ponytail, press vest, holding a microphone, energetic","zh":"20多歲外景記者，馬尾，記者背心，拿麥克風，活力十足"},"偶像歌手":{"en":"a young idol singer in her early 20s, long wavy hair, stage outfit, bright stage presence","zh":"20歲初偶像歌手，長捲髮，舞台裝，舞台感明亮"},"健身教練":{"en":"a fit trainer in his 30s, short hair, athletic build, sportswear, energetic smile","zh":"30多歲健身教練，短髮，運動體格，運動服，笑容有活力"},"廚師":{"en":"a chef in his 40s, chef whites and apron, focused hands, warm kitchen presence","zh":"40多歲廚師，白衣圍裙，手勢專注，廚房氣場溫暖"},"攝影師":{"en":"a photographer in his 30s, holding a camera, casual vest, observant creative eyes","zh":"30多歲攝影師，拿相機，休閒背心，眼神敏銳有創意"},"房仲":{"en":"a friendly real estate agent in his 30s, neat suit, warm smile, holding house keys","zh":"30多歲房仲，西裝整齊，笑容親切，拿著房屋鑰匙"},"直播主":{"en":"a lively livestream host in her 20s, styled hair, trendy outfit, bright expressive face","zh":"20多歲直播主，髮型時尚，潮流穿搭，表情明亮有表現力"},"大學生":{"en":"a university student in her early 20s, casual backpack, natural makeup, fresh youthful energy","zh":"20歲初大學生，休閒背包，淡妝，青春自然"},"新手媽媽":{"en":"a new mother in her early 30s, soft tied hair, comfortable knitwear, gentle caring warmth","zh":"30歲初新手媽媽，頭髮柔軟束起，舒適針織衫，溫柔有愛"},"夜市老闆":{"en":"a night market stall owner in his 50s, apron, friendly wrinkles, busy skilled hands","zh":"50多歲夜市老闆，圍裙，笑紋親切，手勢忙碌熟練"},"教師":{"en":"a kind teacher in her 30s, neat bun, smart blouse, warm patient smile","zh":"30多歲教師，整齊髮髻、俐落襯衫、笑容溫暖有耐心"},"護士":{"en":"a caring nurse in her 20s, tied hair, clean scrubs, gentle reassuring smile","zh":"20多歲護士，頭髮束起、乾淨刷手服、笑容溫柔安心"},"警察":{"en":"a police officer in his 30s, short hair, neat uniform, calm steady eyes","zh":"30多歲警察，短髮、整齊制服、眼神沉穩"},"消防員":{"en":"a firefighter in his 30s, short hair, fire uniform, strong reliable presence","zh":"30多歲消防員，短髮、消防制服、身形可靠有力量"},"科學家":{"en":"a scientist in her 30s, tied hair, lab coat, focused curious eyes","zh":"30多歲科學家，頭髮束起、白袍、眼神專注好奇"},"設計師":{"en":"a fashion designer in her 30s, stylish bob, creative outfit, artistic confident flair","zh":"30多歲設計師，時尚鮑伯頭、創意穿搭、藝術氣質自信"},"舞者":{"en":"a dancer in her 20s, sleek bun, graceful lines, elegant expressive posture","zh":"20多歲舞者，俐落髮髻、線條優雅、姿態有表現力"},"運動員":{"en":"an athlete in his 20s, short hair, athletic build, focused determined energy","zh":"20多歲運動員，短髮、運動體格、專注堅定有衝勁"},"作家":{"en":"a writer in his 40s, glasses, casual knit, thoughtful calm presence","zh":"40多歲作家，戴眼鏡、休閒針織、沉靜有思考感"},"新聞主播":{"en":"a news anchor in her 30s, sleek hair, tailored suit, poised professional presence","zh":"30多歲新聞主播，俐落髮型、剪裁西裝、端莊專業"},"農夫":{"en":"a farmer in his 50s, sun-tanned skin, work shirt and hat, warm weathered smile","zh":"50多歲農夫，膚色曬得健康、工作襯衫加帽子、笑容溫暖滄桑"},"太空人":{"en":"an astronaut in his 30s, short hair, white spacesuit, calm brave presence","zh":"30多歲太空人，短髮、白色太空衣、沉穩勇敢"},"東亞女子":{"en":"an East Asian woman in her late 20s, fair skin, straight black hair, soft refined features","zh":"20多歲末東亞女子，膚色白皙，直黑髮，五官柔和精緻"},"東亞男子":{"en":"an East Asian man in his early 30s, fair skin, short black hair, clean defined features","zh":"30歲初東亞男子，膚色白皙，短黑髮，五官乾淨立體"},"東南亞女子":{"en":"a Southeast Asian woman in her late 20s, warm tan skin, long dark brown hair, bright warm eyes","zh":"20多歲末東南亞女子，膚色健康小麥色，長深棕髮，眼神明亮溫暖"},"東南亞男子":{"en":"a Southeast Asian man in his early 30s, warm tan skin, short black hair, strong friendly features","zh":"30歲初東南亞男子，膚色健康小麥色，短黑髮，五官陽光親切"},"南亞女子":{"en":"a South Asian woman in her late 20s, warm brown skin, long dark wavy hair, deep expressive eyes","zh":"20多歲末南亞女子，膚色暖棕色，長深色波浪髮，眼神深邃有神"},"南亞男子":{"en":"a South Asian man in his early 30s, warm brown skin, short dark hair, strong defined features","zh":"30歲初南亞男子，膚色暖棕色，短深色髮，五官立體有神"},"西亞中東女子":{"en":"a West Asian / Middle Eastern woman in her late 20s, olive skin, long dark hair, striking defined brows","zh":"20多歲末西亞中東女子，膚色橄欖色，長深色髮，眉眼立體鮮明"},"西亞中東男子":{"en":"a West Asian / Middle Eastern man in his early 30s, olive skin, short dark hair, neat beard, strong features","zh":"30歲初西亞中東男子，膚色橄欖色，短深色髮，短鬍整齊，五官立體"},"歐洲女子":{"en":"a European woman in her late 20s, fair skin, long light brown hair, soft blue-grey eyes","zh":"20多歲末歐洲女子，膚色白皙，長淺棕髮，藍灰色眼睛柔和"},"歐洲男子":{"en":"a European man in his early 30s, fair skin, short blond-brown hair, tall lean build","zh":"30歲初歐洲男子，膚色白皙，短金棕髮，身形高挑修長"},"非洲女子":{"en":"an African woman in her late 20s, deep brown skin, short natural curly hair, radiant warm smile","zh":"20多歲末非洲女子，膚色深棕色，短自然捲髮，笑容燦爛溫暖"},"非洲男子":{"en":"an African man in his early 30s, deep brown skin, short cropped hair, strong athletic build","zh":"30歲初非洲男子，膚色深棕色，短髮，身形健壯"},"拉丁美洲女子":{"en":"a Latin American woman in her late 20s, warm olive-tan skin, long dark wavy hair, warm expressive eyes","zh":"20多歲末拉丁美洲女子，膚色暖橄欖小麥色，長深色波浪髮，眼神熱情有神"},"拉丁美洲男子":{"en":"a Latin American man in his early 30s, warm olive-tan skin, short dark hair, confident warm smile","zh":"30歲初拉丁美洲男子，膚色暖橄欖小麥色，短深色髮，笑容自信溫暖"},"大洋洲女子":{"en":"an Oceanian woman in her late 20s, sun-kissed tan skin, long wavy blonde hair, bright blue eyes","zh":"20多歲末大洋洲女子，膚色陽光小麥色，長波浪金髮，藍眼睛明亮"},"大洋洲男子":{"en":"an Oceanian man in his early 30s, sun-kissed tan skin, short sandy hair, relaxed athletic build","zh":"30歲初大洋洲男子，膚色陽光小麥色，短沙金髮，身形結實輕鬆"}},"SHOT_SIZES":{"大遠景":{"en":"extreme wide shot","zh":"大遠景，交代大環境、世界全貌"},"遠景":{"en":"long shot","zh":"遠景，人物全身加大量環境"},"全景":{"en":"wide shot","zh":"全景，人物全身加場景"},"中全景":{"en":"medium wide shot","zh":"中全景，膝蓋以上加環境"},"七分身":{"en":"medium full shot","zh":"七分身，腰部以下到膝蓋"},"全身":{"en":"full shot","zh":"全身，頭到腳完整入鏡"},"中景":{"en":"medium shot","zh":"中景，腰部以上、對話戲常用"},"中近景":{"en":"medium close-up","zh":"中近景，胸部以上、情緒開始收緊"},"近景":{"en":"close shot","zh":"近景，肩膀以上、表情清楚"},"特寫":{"en":"close-up","zh":"特寫，臉部或產品細節"},"大特寫":{"en":"extreme close-up","zh":"大特寫，眼睛、嘴唇或局部極近"},"局部特寫":{"en":"detail shot","zh":"局部特寫，手、物件、肌膚細節"}},"CN_TERMS":{"特寫":"close-up","大特寫":"extreme close-up","中景":"medium shot","全景":"wide shot","大遠景":"extreme wide shot","全身":"full shot","遠景":"long shot","中全景":"medium wide shot","七分身":"medium full shot","中近景":"medium close-up","近景":"close shot","局部特寫":"detail shot","推軌":"dolly-in","推進":"push-in","拉遠":"pull-back","環繞":"orbit","橫移":"pan","升降":"crane","跟拍":"tracking shot","手持":"handheld","固定":"static","俯角":"high-angle","仰角":"low-angle","水平":"eye-level","倫勃朗光":"Rembrandt lighting","逆光":"backlight","側光":"side lighting","柔光":"soft diffused light","硬光":"hard light","霓虹":"neon lighting","淺景深":"shallow depth of field","深景深":"deep focus"},"MODELS":["veo31","veo31-lite","seedance25","seedance25-flash","minimax-h3","kling30","kling40","kling40-flash","wan30","omni12","runway45","luma","luma-ray32","pixverse6","ltx25","pika-h3-flex","sora-legacy","utopai-x","hyperflow-h3","flux3-max","heygen-v1","skyreels-v4","magi2","boreal-h3","grok-imagine15","hailuo23"],"MODEL_ALIASES":{"kling":"kling30","runway":"runway45","sora":"sora-legacy"},"IMAGE_MODELS":{"nano-banana21":{"en":"Nano Banana 2.1, Google, best value realistic photos","zh":"Nano Banana 2.1，Google，寫實照片高性價比"},"nano-banana-pro":{"en":"Nano Banana Pro, Google Gemini 3 Pro Image, best all-round","zh":"Nano Banana Pro，Google，最全能"},"gpt-image25-sunburst":{"en":"GPT Image 2.5 Sunburst, OpenAI, strongest all-rounder and editor","zh":"GPT Image 2.5 Sunburst，OpenAI，最強全能加編修"},"gpt-image25-flare":{"en":"GPT Image 2.5 Flare, OpenAI, fast everyday generation","zh":"GPT Image 2.5 Flare，OpenAI，快速日常出圖"},"seedream50-pro":{"en":"Seedream 5.0 Pro, ByteDance, accurate text and infographics","zh":"Seedream 5.0 Pro，字節，文字與資訊圖準確"},"seedream50-flash":{"en":"Seedream 5.0 Flash, ByteDance, fast text-accurate generation","zh":"Seedream 5.0 Flash，字節，快速文字準確"},"flux3-image":{"en":"FLUX 3 Image, Black Forest Labs, layout control with bounding boxes","zh":"FLUX 3 Image，版面框選控制"},"flux2-pro":{"en":"FLUX.2 Pro, Black Forest Labs, consistent photorealistic production","zh":"FLUX.2 Pro，穩定寫實量產"},"flux2-max":{"en":"FLUX.2 Max, Black Forest Labs, photographic scenes with filmic finish","zh":"FLUX.2 Max，電影感寫實場景"},"ideogram45":{"en":"Ideogram 4.5, best for repeated edits, poster text always right","zh":"Ideogram 4.5，反覆編修、海報文字準確"},"ideogram46":{"en":"Ideogram 4.6, marketing posters and logos with text","zh":"Ideogram 4.6，行銷海報與標誌文字"},"grok-imagine20":{"en":"Grok Imagine Image 2.0, xAI, realistic portraits and cinematic scenes","zh":"Grok Imagine Image 2.0，寫實人像與電影場景"},"qwen-image30-pro":{"en":"Qwen-Image 3.0 Pro, Alibaba, dense text menus and infographics","zh":"Qwen-Image 3.0 Pro，密集文字與資訊圖"},"muse-image":{"en":"Meta Muse Image, cheapest at about $0.01 per image","zh":"Meta Muse Image，最便宜、約一美分一張"},"recraft41":{"en":"Recraft V4.1, design and vector work, brand graphics","zh":"Recraft V4.1，設計與向量圖、品牌圖形"},"midjourney82":{"en":"Midjourney V8.2, art direction, no API","zh":"Midjourney V8.2，藝術指導、無 API"},"imagen4-ultra":{"en":"Imagen 4 Ultra, Google, high-end photorealism","zh":"Imagen 4 Ultra，Google，高階寫實"},"mai-image27":{"en":"MAI Image 2.7, Microsoft, fast draft editing model","zh":"MAI Image 2.7，微軟，快速草稿編修"},"kling-image40":{"en":"Kling Image 4.0, Kuaishou, strong text rendering","zh":"Kling Image 4.0，文字渲染強"},"sd35-large":{"en":"Stable Diffusion 3.5 Large, Stability AI, open weights, self-hosting","zh":"Stable Diffusion 3.5 Large，開源權重、可自架"}},"MODES":["t2v","i2v","fl2v","r2v","extend"],"REALISM_LEVELS":{"輕度寫實":{"en":"natural realistic look, soft natural light, lifelike but gentle","zh":"輕度寫實，自然光、像真但柔和"},"標準寫實":{"en":"photorealistic, shot on a real camera, natural skin texture, realistic materials","zh":"標準寫實，真實相機、自然膚質"},"極致寫實":{"en":"photorealistic, shot on a real camera, natural skin texture with visible pores and subtle imperfections, realistic materials, natural shadows and reflections, candid real-life feel, professionally composed, shot by a professional photographer","zh":"極致寫實・零 AI 感，毛孔瑕疵都保留"},"電影膠片寫實":{"en":"photorealistic 35mm film still, subtle film grain, natural skin texture, cinematic motivated light","zh":"電影膠片寫實，35mm 膠片顆粒"},"商業廣告寫實":{"en":"premium commercial photorealism, flawless product, real studio lighting, print-ready detail","zh":"商業廣告寫實，棚拍成品級"},"紀錄片寫實":{"en":"documentary realism, available light, unposed, candid real-life feel, natural imperfections","zh":"紀錄片寫實，現場光、不擺拍"},"手機直拍寫實":{"en":"shot on a phone camera, candid snapshot realism, natural light, slight handheld imperfection","zh":"手機直拍寫實，隨手拍的真實感"},"棚拍寫實":{"en":"studio photorealism, softbox lighting, clean background, real skin texture, professional photographer","zh":"棚拍寫實，柔光箱、乾淨背景"},"戶外自然光寫實":{"en":"outdoor natural light photorealism, sunlight and soft shadows, real skin and fabric texture","zh":"戶外自然光寫實，陽光柔影"},"夜間寫實":{"en":"night photorealism, real low light, natural noise, neon and tungsten practicals, realistic shadows","zh":"夜間寫實，真實低光、自然噪點"},"肌膚特寫寫實":{"en":"extreme close-up photorealism, visible pores, fine skin texture, natural imperfections, soft real light","zh":"肌膚特寫寫實，毛孔細節都看得到"},"產品寫實":{"en":"product photorealism, accurate materials and reflections, real studio light, sharp commercial detail","zh":"產品寫實，材質反光都準"},"超寫實":{"en":"hyperrealism, ultra-detailed, every pore and fibre visible, beyond real","zh":"超寫實，超高細節、每根纖維都看得到"},"街頭寫實":{"en":"street realism, candid urban moment, natural light, real city texture","zh":"街頭寫實，街頭隨拍、真實城市質感"},"時尚寫實":{"en":"fashion realism, editorial lighting, sharp styling, real fabric texture","zh":"時尚寫實，編輯打光、真實布料質感"},"人像特寫寫實":{"en":"portrait close-up realism, sharp eyes, visible pores, natural skin","zh":"人像特寫寫實，銳利眼神、可見毛孔"},"婚禮寫實":{"en":"wedding realism, romantic soft light, joyful candid emotion, real skin","zh":"婚禮寫實，浪漫柔光、真實膚質"},"食物寫實":{"en":"food realism, appetising detail, fresh texture, soft window light","zh":"食物寫實，誘人細節、新鮮質感"},"微距寫實":{"en":"macro realism, extreme close-up, fine detail, shallow depth of field","zh":"微距寫實，極近特寫、精細細節"},"空拍寫實":{"en":"aerial realism, sweeping high view, real terrain detail, natural light","zh":"空拍寫實，高空俯瞰、真實地貌"},"建築寫實":{"en":"architectural realism, straight lines, real materials, clean natural light","zh":"建築寫實，筆直線條、真實材質"},"寵物寫實":{"en":"pet realism, fine fur detail, bright eyes, soft natural light","zh":"寵物寫實，細緻毛髮、明亮眼神"},"運動寫實":{"en":"sports realism, frozen action, sweat and motion detail, fast shutter","zh":"運動寫實，凍結動作、汗水動態細節"},"復古底片寫實":{"en":"vintage film realism, 35mm grain, faded warm tones, analogue feel","zh":"復古底片寫實，35mm 顆粒、褪色暖調"}},"REALISM_VISUAL":"photorealistic, shot on a real camera, natural skin texture with visible pores and subtle imperfections, realistic materials, natural shadows and reflections, candid real-life feel, professionally composed, shot by a professional photographer","REALISM_NEGATIVE":"AI-generated look, CGI, 3D render, plastic skin, over-smoothed skin, wax-like texture, perfect symmetry, uncanny valley, fake, artificial lighting, over-saturated, HDR look","NON_PHOTO_STYLES":["吉卜力風","復古80s","新海誠風","日本動漫","水墨","皮克斯3D","黏土動畫","黑白默片"],"CRAFT_VISUAL":"professionally crafted, hand-finished quality, natural imperfections, no cheap CGI look, made by a professional graphic designer and a professional photographer","OUTFITS":{"權力西裝":{"en":"tailored power suit, sharp shoulders, dark navy","zh":"權力西裝，剪裁俐落、肩線挺拔"},"商務晚宴禮服":{"en":"formal evening gown, elegant floor-length, satin","zh":"商務晚宴長禮服，緞面正式"},"休閒西裝":{"en":"smart casual blazer, relaxed tailored, no tie","zh":"休閒西裝，輕鬆剪裁、不打領帶"},"韓系穿搭":{"en":"korean style outfit, clean layers, soft colours","zh":"韓系穿搭，乾淨層次、柔和色調"},"日系小清新":{"en":"japanese minimal outfit, soft light colours, simple clean lines","zh":"日系小清新，柔和淺色、簡潔線條"},"法式優雅":{"en":"french elegant outfit, chic parisian, silk scarf","zh":"法式優雅，巴黎風、絲巾"},"街頭潮流":{"en":"streetwear, oversized hoodie, sneakers, bold layers","zh":"街頭潮流，寬鬆帽T、球鞋"},"復古80s":{"en":"retro 80s outfit, bold colours, vintage denim","zh":"復古 80s，大膽配色、復古丹寧"},"武俠古裝":{"en":"wuxia costume, flowing robes, traditional chinese","zh":"武俠古裝，飄逸長袍"},"旗袍":{"en":"qipao, elegant fitted silk dress, traditional chinese","zh":"旗袍，合身絲質、優雅"},"和服":{"en":"kimono, traditional japanese, elegant patterns","zh":"和服，傳統日式、優雅花紋"},"韓服":{"en":"hanbok, traditional korean, flowing elegant","zh":"韓服，傳統韓式、飄逸"},"婚紗":{"en":"white wedding gown, elegant bridal, soft veil","zh":"婚紗，白色優雅、柔軟頭紗"},"晚禮服":{"en":"evening gown, glamorous, floor-length","zh":"晚禮服，華麗及地長裙"},"牛仔":{"en":"denim outfit, jeans and denim jacket, casual","zh":"牛仔，牛仔褲＋牛仔外套"},"皮衣":{"en":"leather jacket outfit, edgy, black leather","zh":"皮衣，黑色皮革、有個性"},"毛呢大衣":{"en":"wool coat outfit, elegant long coat, winter","zh":"毛呢大衣，優雅長版、冬季"},"運動服":{"en":"athletic sportswear, fitted, energetic","zh":"運動服，合身、有活力"},"醫師白袍":{"en":"white coat, medical scrubs, professional","zh":"醫師白袍＋刷手服，專業"},"美容師制服":{"en":"clean white beautician uniform, professional, neat","zh":"美容師制服，乾淨白色、整齊"},"廚師服":{"en":"chef whites and apron, professional kitchen","zh":"廚師服，白衣圍裙、專業"},"軍裝":{"en":"military uniform, sharp, formal","zh":"軍裝，筆挺正式"},"絲綢":{"en":"silk outfit, smooth lustre, elegant drape","zh":"絲綢，光澤滑順、優雅垂墜"},"民族風":{"en":"ethnic outfit, rich patterns, traditional craft","zh":"民族風，豐富圖紋、傳統工藝"},"紗麗":{"en":"sari, elegant draped silk, rich colours, gold border","zh":"紗麗，優雅絲質披掛、豐富色彩、金邊"},"唐裝":{"en":"tang suit, mandarin collar, brocade silk, refined","zh":"唐裝，立領、錦緞絲質、典雅"},"漢服":{"en":"hanfu, flowing wide sleeves, layered silk, classical elegance","zh":"漢服，寬袖飄逸、層疊絲質、古典優雅"},"浴衣":{"en":"yukata, light cotton, summer floral pattern, relaxed","zh":"浴衣，輕盈棉質、夏日花紋、輕鬆"},"連身洋裝":{"en":"one-piece dress, flattering cut, soft fabric, feminine","zh":"連身洋裝，修身剪裁、柔軟布料、女性化"},"針織套裝":{"en":"knit set, soft knit top and skirt, cosy elegant","zh":"針織套裝，柔軟針織上衣加裙，溫暖優雅"},"風衣":{"en":"trench coat, classic belted, khaki, sharp silhouette","zh":"風衣，經典繫帶、卡其色、俐落輪廓"},"羽絨外套":{"en":"down jacket, warm padded, modern winter look","zh":"羽絨外套，保暖蓬鬆、現代冬日感"},"瑜伽服":{"en":"yoga wear, stretchy fitted, breathable, active","zh":"瑜伽服，彈性合身、透氣、有活力"},"空姐制服":{"en":"flight attendant uniform, tailored suit, scarf, polished professional","zh":"空姐制服，剪裁套裝、絲巾、專業俐落"},"燕尾服":{"en":"tailcoat, formal black tie, sharp tails, elegant","zh":"燕尾服，正式黑領結、燕尾、優雅"},"阿拜亞":{"en":"abaya, flowing black robe, modest elegant drape","zh":"阿拜亞，飄逸黑色長袍、端莊優雅垂墜"},"泰國傳統服":{"en":"traditional Thai outfit, silk sabai sash, gold accents, elegant","zh":"泰國傳統服，絲質披肩、金色點綴、優雅"},"越南奧黛":{"en":"ao dai, long silk tunic over trousers, graceful flowing lines","zh":"越南奧黛，長絲質上衣加長褲、線條優雅飄逸"},"菲律賓巴隆":{"en":"barong tagalog, embroidered sheer formal shirt, crisp elegant","zh":"菲律賓巴隆，刺繡薄紗正式襯衫、挺括優雅"},"馬來峇迪":{"en":"Malaysian batik, hand-drawn wax patterns, vibrant colours, flowing","zh":"馬來峇迪，手繪蠟染圖紋、色彩鮮豔、飄逸"},"印尼峇迪":{"en":"Indonesian batik, intricate wax-resist patterns, rich earth tones","zh":"印尼峇迪，精緻蠟染圖紋、濃郁大地色"},"土耳其卡夫坦":{"en":"Turkish kaftan, long flowing robe, rich brocade, ornate belt","zh":"土耳其卡夫坦，長袍飄逸、錦緞華麗、腰帶精緻"},"埃及加拉比亞":{"en":"Egyptian galabiya, loose long robe, light cotton, relaxed elegant","zh":"埃及加拉比亞，寬鬆長袍、輕盈棉質、輕鬆優雅"},"蘇格蘭裙":{"en":"Scottish kilt, tartan plaid, pleated, traditional Highland dress","zh":"蘇格蘭裙，格紋呢料、百褶、傳統高地服裝"},"西班牙佛朗明哥裙":{"en":"Spanish flamenco dress, ruffled tiers, bold red, dramatic flare","zh":"西班牙佛朗明哥裙，層層荷葉邊、鮮紅色、裙擺戲劇性"},"墨西哥傳統服":{"en":"traditional Mexican outfit, embroidered blouse, colourful skirt, festive","zh":"墨西哥傳統服，刺繡上衣、彩色裙、節慶感"},"德國皮褲":{"en":"German lederhosen, leather shorts, suspenders, alpine traditional","zh":"德國皮褲，皮短褲、背帶、阿爾卑斯傳統"},"美國西部牛仔":{"en":"American western cowboy outfit, denim, leather boots, cowboy hat, rugged","zh":"美國西部牛仔，牛仔布、皮靴、牛仔帽、粗獷"},"連身泳裝":{"en":"one-piece swimsuit, sleek silhouette, elegant","zh":"連身泳裝，俐落剪裁、優雅"},"比基尼":{"en":"bikini, two-piece, bright colours, beach ready","zh":"比基尼，兩件式、鮮豔色彩、沙灘感"},"高腰泳裝":{"en":"high-waisted swimsuit, retro waistline, flattering fit","zh":"高腰泳裝，復古高腰、修身"},"運動泳裝":{"en":"sport swimsuit, athletic racerback, functional fit","zh":"運動泳裝，競速挖背、機能合身"},"復古泳裝":{"en":"vintage swimsuit, retro pin-up style, polka dots","zh":"復古泳裝，復古海報風、圓點"},"露肩泳裝":{"en":"off-shoulder swimsuit, ruffled neckline, feminine","zh":"露肩泳裝，荷葉邊領口、女性化"},"長袖防曬泳裝":{"en":"long-sleeve rash guard swimsuit, sun-protective, sporty","zh":"長袖防曬泳裝，防曬、運動感"},"競速泳裝":{"en":"competition swimsuit, streamlined, professional swimmer cut","zh":"競速泳裝，流線剪裁、專業選手版型"},"沙灘罩衫":{"en":"beach cover-up, sheer kaftan over swimsuit, breezy","zh":"沙灘罩衫，薄紗罩衫、輕盈"},"泳裝裙":{"en":"swimdress, flared skirted swimsuit, modest elegant","zh":"泳裝裙，裙襬泳裝、端莊優雅"},"綁帶泳裝":{"en":"tie-front swimsuit, knotted details, playful beach look","zh":"綁帶泳裝，打結細節、俏皮沙灘感"},"潛水泳裝":{"en":"dive swimsuit, wetsuit-style, neoprene panels, sporty","zh":"潛水泳裝，潛水衣風格、防磨布料、運動感"}},"LIGHTINGS":{"自然光":{"en":"soft natural daylight, window light, gentle shadows","zh":"自然光，窗光、柔和陰影"},"黃金時刻":{"en":"golden hour sunlight, warm low sun, long soft shadows","zh":"黃金時刻，暖色低角度陽光"},"藍調時刻":{"en":"blue hour twilight, cool ambient, soft city glow","zh":"藍調時刻，冷調暮色"},"柔光箱棚拍":{"en":"large softbox studio light, soft even key, clean background","zh":"柔光箱棚拍，柔和均勻主光"},"蝴蝶光":{"en":"butterfly lighting, key light above camera, soft symmetrical shadows","zh":"蝴蝶光，主光在鏡頭上方、對稱柔影"},"倫勃朗光":{"en":"rembrandt lighting, 45-degree key, triangle of light on cheek","zh":"倫勃朗光，45 度主光、臉頰光三角"},"分割光":{"en":"split lighting, key at 90 degrees, half face in shadow","zh":"分割光，90 度主光、半臉陰影"},"環形光":{"en":"loop lighting, key slightly off-axis, small nose shadow loop","zh":"環形光，微偏主光、小鼻影"},"側光":{"en":"side lighting, strong key from the side, dramatic half shadow","zh":"側光，強側面主光、戲劇半影"},"逆光輪廓":{"en":"backlight rim light, glowing edge, soft fill from front","zh":"逆光輪廓光，發光邊緣、正面柔補"},"霓虹夜景":{"en":"neon night light, pink and cyan neon glow, wet reflections","zh":"霓虹夜景，粉藍霓虹、濕地反光"},"鎢絲暖光":{"en":"warm tungsten practical light, amber glow, cozy shadows","zh":"鎢絲暖光，琥珀暖調、溫馨陰影"},"月光冷調":{"en":"cool moonlight, soft blue ambient, deep shadows","zh":"月光冷調，冷藍環境光、深影"},"頂光":{"en":"top light, overhead key, strong shadows under brow and chin","zh":"頂光，頭頂主光、眉下深影"},"窗光":{"en":"window light, soft directional daylight, gentle falloff","zh":"窗光，柔和方向性日光"},"燭光":{"en":"candlelight, warm flickering glow, soft shadows","zh":"燭光，暖色搖曳微光"},"舞台聚光":{"en":"stage spotlight, single beam, dark background, dramatic pool of light","zh":"舞台聚光，單束光、暗背景"},"體積光":{"en":"volumetric god rays, soft haze, light beams through dust","zh":"體積光／丁達爾，霧中光束"},"陰天柔光":{"en":"overcast soft light, even diffused daylight, no harsh shadows","zh":"陰天柔光，均勻漫射日光"},"閃光燈直打":{"en":"direct flash, hard on-camera flash, sharp shadows, candid snapshot feel","zh":"閃光燈直打，硬光、銳利陰影"},"三點佈光":{"en":"three-point lighting, key, fill and rim, balanced professional studio","zh":"三點佈光，主光補光輪廓光"},"實用燈光":{"en":"practical lights in frame, lamps and signs, motivated warm glow","zh":"實用燈光，畫面內燈具、暖光"},"低調光":{"en":"low-key lighting, dark moody, strong contrast, deep shadows","zh":"低調光，暗調、高對比"},"高調光":{"en":"high-key lighting, bright airy, soft shadows, clean white","zh":"高調光，明亮輕盈、柔影"},"硬光":{"en":"hard light, direct key, sharp defined shadows, high contrast","zh":"硬光，直射主光、銳利陰影"},"月光":{"en":"moonlight, cool blue night glow, soft deep shadows","zh":"月光，冷藍夜光、柔深影"},"夕陽光":{"en":"sunset light, warm orange low sun, long golden shadows","zh":"夕陽光，暖橘低角度陽光"},"螢光燈光":{"en":"fluorescent light, cool white tubes, even flat office glow","zh":"螢光燈光，冷白燈管、均勻辦公光"},"LED冷光":{"en":"LED cool light, crisp blue-white panels, clean modern glow","zh":"LED 冷光，冷白面板、乾淨現代"},"街燈光":{"en":"street lamp light, warm sodium glow, pools of light on pavement","zh":"街燈光，暖黃鈉燈、路面光暈"},"車燈光":{"en":"car headlight beams, bright twin beams cutting through dark","zh":"車燈光，雙束車頭燈劃破黑暗"},"螢幕藍光":{"en":"screen blue light, cool glow on face from monitor, tech mood","zh":"螢幕藍光，螢幕冷光映臉、科技感"},"投影光":{"en":"projector light, soft projected image glow, dark room ambience","zh":"投影光，投影機柔光、暗室氛圍"},"雷射光":{"en":"laser light beams, sharp coloured lines, dark smoky stage","zh":"雷射光，銳利彩色光束、煙霧舞台"},"閃電光":{"en":"lightning flash, sudden white-blue burst, dramatic storm light","zh":"閃電光，瞬間白藍閃光、暴風雨感"},"火焰光":{"en":"flame light, warm flickering orange glow, dancing shadows","zh":"火焰光，暖橘搖曳火光"},"篝火光":{"en":"campfire light, warm orange glow, faces lit from below, night outdoors","zh":"篝火光，戶外夜晚營火暖光"},"星光":{"en":"starlight, faint cool glow, deep blue night, tiny bright points","zh":"星光，微弱冷光、深藍夜空"},"燈籠光":{"en":"lantern light, warm paper glow, soft festive ambience","zh":"燈籠光，暖黃紙燈、節慶氛圍"},"天窗光":{"en":"skylight, soft overhead daylight streaming from above","zh":"天窗光，頭頂柔和日光灑落"},"落地窗光":{"en":"floor-to-ceiling window light, bright soft daylight, city view glow","zh":"落地窗光，明亮柔和日光、城市光"},"煙霧光":{"en":"smoky hazy light, soft beams through fog, dreamy atmosphere","zh":"煙霧光，霧中柔光束、夢幻氛圍"},"水光波紋":{"en":"water ripple light, caustic reflections, shimmering aqua patterns","zh":"水光波紋，水面折射、閃爍光紋"},"柔光箱均光":{"en":"softbox even lighting, large diffused key, uniform clean light","zh":"柔光箱均光，大面積漫射、均勻乾淨"},"產品掃光":{"en":"product sweep lighting, clean gradient sweep, sharp product detail","zh":"產品掃光，乾淨漸層、銳利產品細節"},"彩色色光":{"en":"coloured gel lighting, magenta and cyan washes, stylised mood","zh":"彩色色光，色片燈、風格化氛圍"},"明暗對比":{"en":"chiaroscuro lighting, strong light and dark contrast, painterly drama","zh":"明暗對比，強烈光暗反差"},"正午烈日":{"en":"harsh midday sun, strong overhead light, sharp shadows","zh":"正午烈日，強頂光、銳利陰影"},"黃昏":{"en":"dusk light, warm orange sunset, soft fading glow","zh":"黃昏，暖橘夕陽、漸暗柔光"},"晨光":{"en":"morning light, soft warm dawn, gentle long shadows","zh":"晨光，柔和暖色清晨光"},"實景光源":{"en":"practical light sources in frame, lamps and signs, motivated glow","zh":"實景光源，畫面內燈具、真實光感"},"底光":{"en":"underlighting, light from below, dramatic upward shadows","zh":"底光，由下往上打、戲劇陰影"},"剪影":{"en":"silhouette lighting, strong backlight, subject in dark outline","zh":"剪影，強逆光、人物暗輪廓"},"貝殼光":{"en":"clam shell lighting, key above and fill below, soft glamour glow","zh":"貝殼光，上下夾光、柔美光澤"},"窄光":{"en":"short lighting, key on the far side of the face, slimming shadow","zh":"窄光，遠側主光、修飾臉型"}},"CAMERA_MOVES":{"慢推近":{"en":"slow push-in, smooth and steady","zh":"慢推近"},"慢拉遠":{"en":"slow pull-back, smooth and steady","zh":"慢拉遠"},"橫移":{"en":"slow lateral tracking move, smooth side slide","zh":"橫移"},"環繞":{"en":"slow orbit around the subject, smooth circular move","zh":"環繞"},"跟拍":{"en":"smooth tracking shot following the subject","zh":"跟拍"},"搖鏡左":{"en":"slow pan left, smooth horizontal sweep","zh":"搖鏡左"},"搖鏡右":{"en":"slow pan right, smooth horizontal sweep","zh":"搖鏡右"},"俯仰上":{"en":"slow tilt up, smooth vertical sweep","zh":"俯仰上"},"俯仰下":{"en":"slow tilt down, smooth vertical sweep","zh":"俯仰下"},"空拍推進":{"en":"slow aerial push-in from above, drone gliding forward","zh":"空拍推進"},"空拍拉升":{"en":"aerial pull-up, drone rising smoothly","zh":"空拍拉升"},"手持跟拍":{"en":"handheld tracking, natural subtle shake, documentary energy","zh":"手持跟拍"},"穩定器滑動":{"en":"gimbal glide, buttery smooth floating move","zh":"穩定器滑動"},"升降":{"en":"slow crane up, smooth vertical rise","zh":"升降"},"變焦推進":{"en":"slow zoom in, focal length tightening","zh":"變焦推進"},"變焦拉遠":{"en":"slow zoom out, focal length widening","zh":"變焦拉遠"},"快速甩鏡":{"en":"whip pan, fast dynamic sweep","zh":"快速甩鏡"},"慢速漂移":{"en":"slow drift, gentle floating move","zh":"慢速漂移"},"靜止微推":{"en":"static with slight push-in, almost still","zh":"靜止微推"},"弧形移動":{"en":"slow arc move, curved dolly path","zh":"弧形移動"},"穿越前景":{"en":"push through foreground, layers passing the lens","zh":"穿越前景"},"俯衝":{"en":"dive down, fast descending move","zh":"俯衝"},"旋轉上升":{"en":"spiral rise, rotating upward move","zh":"旋轉上升"},"第一人稱跟隨":{"en":"first-person follow, POV tracking behind the subject","zh":"第一人稱跟隨"}},"TEXT_FONTS":{"思源宋體":{"en":"Noto Serif TC, elegant Traditional Chinese serif, high-end editorial","lang":"TC","zh":"思源宋體"},"思源黑體":{"en":"Noto Sans TC, clean Traditional Chinese sans-serif, modern bold","lang":"TC","zh":"思源黑體"},"明體":{"en":"Ming typeface, classic Traditional Chinese serif, refined print","lang":"TC","zh":"明體"},"黑體":{"en":"Hei typeface, bold Traditional Chinese sans-serif, strong commercial","lang":"TC","zh":"黑體"},"圓體":{"en":"rounded Traditional Chinese typeface, soft friendly curves","lang":"TC","zh":"圓體"},"楷體":{"en":"Kai typeface, Traditional Chinese calligraphic regular script","lang":"TC","zh":"楷體"},"行書":{"en":"running script, flowing Traditional Chinese calligraphy","lang":"TC","zh":"行書"},"手寫體":{"en":"handwritten Traditional Chinese, casual brush strokes","lang":"TC","zh":"手寫體"},"金屬立體字":{"en":"metallic 3D Traditional Chinese lettering, gold chrome depth","lang":"TC","zh":"金屬立體字"},"霓虹燈字":{"en":"neon sign Traditional Chinese lettering, glowing tubes","lang":"TC","zh":"霓虹燈字"},"毛筆字":{"en":"brush calligraphy, bold Traditional Chinese ink strokes","lang":"TC","zh":"毛筆字"},"隸書":{"en":"clerical script, ancient Traditional Chinese official style","lang":"TC","zh":"隸書"},"Times New Roman":{"en":"Times New Roman serif, classic editorial English type","lang":"EN","zh":"Times New Roman"},"Helvetica":{"en":"Helvetica sans-serif, clean modern English type","lang":"EN","zh":"Helvetica"},"Garamond":{"en":"Garamond serif, elegant classic English type","lang":"EN","zh":"Garamond"},"Bodoni":{"en":"Bodoni serif, high-contrast fashion English type","lang":"EN","zh":"Bodoni"},"Futura":{"en":"Futura geometric sans-serif, sleek modern English type","lang":"EN","zh":"Futura"},"Didot":{"en":"Didot serif, refined high-fashion English type","lang":"EN","zh":"Didot"},"Playfair Display":{"en":"Playfair Display serif, luxurious display English type","lang":"EN","zh":"Playfair Display"},"Montserrat":{"en":"Montserrat sans-serif, bold geometric English type","lang":"EN","zh":"Montserrat"},"Script 手寫花體":{"en":"elegant script handwriting, flowing English cursive","lang":"EN","zh":"Script 手寫花體"},"Monospace 等寬":{"en":"monospace typewriter English type, technical retro feel","lang":"EN","zh":"Monospace 等寬"},"Art Deco 裝飾":{"en":"Art Deco decorative English lettering, geometric glamour","lang":"EN","zh":"Art Deco 裝飾"},"3D 立體字":{"en":"3D dimensional English lettering, bold extruded depth","lang":"EN","zh":"3D 立體字"}},"TEXT_STYLES":{"日式毛筆字":{"en":"Japanese brush calligraphy, bold ink strokes, zen elegance","zh":"日式毛筆字"},"韓式清新字":{"en":"Korean clean typography, fresh rounded Hangul lettering","zh":"韓式清新字"},"阿拉伯書法":{"en":"Arabic calligraphy, flowing ornate script, golden curves","zh":"阿拉伯書法"},"泰式裝飾字":{"en":"Thai decorative lettering, ornate loops, golden temple style","zh":"泰式裝飾字"},"梵文裝飾字":{"en":"Devanagari decorative lettering, sacred elegant curves","zh":"梵文裝飾字"},"拉丁花體":{"en":"Latin ornamental calligraphy, elegant flourishes, classic script","zh":"拉丁花體"},"哥德體":{"en":"Gothic blackletter, bold medieval lettering, dramatic","zh":"哥德體"},"斯拉夫裝飾字":{"en":"Cyrillic ornamental lettering, Slavic folk patterns, bold","zh":"斯拉夫裝飾字"},"希伯來字體":{"en":"Hebrew lettering, clean sacred script, timeless","zh":"希伯來字體"},"蒙文字體":{"en":"Mongolian vertical script, flowing elegant strokes","zh":"蒙文字體"},"藏文字體":{"en":"Tibetan script, sacred ornate lettering, Himalayan style","zh":"藏文字體"},"法式優雅字體":{"en":"French elegant typography, chic Parisian serif, refined","zh":"法式優雅字體"}},"RENDER_ENGINES":{"C4D":{"en":"Cinema 4D render, clean 3D motion graphics look, smooth bevels, studio HDRI light","zh":"C4D"},"OC渲染":{"en":"Octane Render, photorealistic GPU path tracing, accurate reflections, cinematic depth of field","zh":"OC渲染"},"Redshift":{"en":"Redshift render, fast GPU ray tracing, crisp realistic materials, filmic tone","zh":"Redshift"},"Arnold":{"en":"Arnold render, physically based global illumination, soft realistic light","zh":"Arnold"},"V-Ray":{"en":"V-Ray render, photorealistic architectural visualisation, accurate light and shadow","zh":"V-Ray"},"Blender Cycles":{"en":"Blender Cycles render, path-traced realism, detailed textures, natural light","zh":"Blender Cycles"},"Blender Eevee":{"en":"Blender Eevee render, real-time stylised 3D, clean soft shading","zh":"Blender Eevee"},"Unreal Engine":{"en":"Unreal Engine 5 render, real-time cinematic, Lumen global illumination, detailed environment","zh":"Unreal Engine"},"Corona":{"en":"Corona Renderer, photorealistic interior visualisation, soft natural daylight","zh":"Corona"},"KeyShot":{"en":"KeyShot render, studio product visualisation, perfect materials and reflections","zh":"KeyShot"},"Houdini":{"en":"Houdini render, procedural 3D, complex particle and simulation detail","zh":"Houdini"},"RenderMan":{"en":"RenderMan render, film-quality 3D, rich stylised realism","zh":"RenderMan"},"LuxCoreRender":{"en":"LuxCoreRender, unbiased physically based light, accurate caustics","zh":"LuxCoreRender"},"Marmoset Toolbag":{"en":"Marmoset Toolbag render, real-time PBR showcase, crisp studio lighting","zh":"Marmoset Toolbag"}},"PHOTOGRAPHER_STYLES":{"街頭攝影":{"en":"street photography style, candid urban moment, natural light, decisive moment","zh":"街頭攝影"},"紀實攝影":{"en":"documentary photography style, honest unposed reality, available light","zh":"紀實攝影"},"人像攝影":{"en":"portrait photography style, flattering light, sharp eyes, soft background","zh":"人像攝影"},"風景攝影":{"en":"landscape photography style, sweeping vista, golden light, deep depth of field","zh":"風景攝影"},"商業攝影":{"en":"commercial photography style, polished studio light, clean professional look","zh":"商業攝影"},"時尚攝影":{"en":"fashion photography style, editorial pose, bold styling, dramatic light","zh":"時尚攝影"},"婚禮攝影":{"en":"wedding photography style, romantic soft light, joyful candid emotion","zh":"婚禮攝影"},"新聞攝影":{"en":"photojournalism style, raw decisive moment, natural unposed reality","zh":"新聞攝影"},"微距攝影":{"en":"macro photography style, extreme close-up, fine detail, shallow depth of field","zh":"微距攝影"},"空拍攝影":{"en":"aerial drone photography style, high angle, sweeping top-down view","zh":"空拍攝影"},"底片攝影":{"en":"film photography style, 35mm grain, warm analogue tones, soft halation","zh":"底片攝影"},"黑白攝影":{"en":"black and white photography style, rich monochrome contrast, timeless mood","zh":"黑白攝影"},"極簡攝影":{"en":"minimalist photography style, negative space, clean lines, single subject","zh":"極簡攝影"},"復古攝影":{"en":"vintage photography style, faded tones, nostalgic warm grade","zh":"復古攝影"},"電影感攝影":{"en":"cinematic photography style, anamorphic feel, teal and orange grade, film grain","zh":"電影感攝影"},"運動攝影":{"en":"sports photography style, frozen action, fast shutter, dynamic energy","zh":"運動攝影"},"建築攝影":{"en":"architectural photography style, straight lines, geometric composition, clean light","zh":"建築攝影"},"食物攝影":{"en":"food photography style, appetising close-up, soft window light, fresh detail","zh":"食物攝影"},"寵物攝影":{"en":"pet photography style, playful eye-level moment, soft natural light","zh":"寵物攝影"},"天文攝影":{"en":"astrophotography style, starry night sky, milky way, long exposure glow","zh":"天文攝影"},"水下攝影":{"en":"underwater photography style, blue water light, floating particles, serene depth","zh":"水下攝影"},"夜景攝影":{"en":"night photography style, city lights, long exposure, glowing bokeh","zh":"夜景攝影"},"旅拍攝影":{"en":"travel photography style, wanderlust moment, golden hour, scenic backdrop","zh":"旅拍攝影"},"兒童攝影":{"en":"children photography style, joyful candid moment, bright soft light","zh":"兒童攝影"}},"JOB_TITLES":{"董事長":{"en":"chairman of the board, authoritative business leader","zh":"董事長"},"總經理":{"en":"general manager, confident business executive","zh":"總經理"},"執行長":{"en":"chief executive officer, visionary leader","zh":"執行長"},"營運長":{"en":"chief operating officer, efficient operations leader","zh":"營運長"},"財務長":{"en":"chief financial officer, sharp financial executive","zh":"財務長"},"人資長":{"en":"chief human resources officer, warm professional leader","zh":"人資長"},"部門經理":{"en":"department manager, professional team leader","zh":"部門經理"},"專案經理":{"en":"project manager, organised professional with laptop","zh":"專案經理"},"軟體工程師":{"en":"software engineer, focused developer at a workstation","zh":"軟體工程師"},"AI工程師":{"en":"AI engineer, machine learning specialist","zh":"AI工程師"},"資料科學家":{"en":"data scientist, analytical expert with charts","zh":"資料科學家"},"產品經理":{"en":"product manager, strategic tech professional","zh":"產品經理"},"UI設計師":{"en":"UI designer, creative digital designer","zh":"UI設計師"},"系統分析師":{"en":"systems analyst, precise technical professional","zh":"系統分析師"},"資安工程師":{"en":"cybersecurity engineer, focused security expert","zh":"資安工程師"},"測試工程師":{"en":"QA test engineer, detail-oriented tester","zh":"測試工程師"},"醫師":{"en":"doctor in white coat, caring medical professional","zh":"醫師"},"護理師":{"en":"nurse in scrubs, kind healthcare professional","zh":"護理師"},"藥師":{"en":"pharmacist, knowledgeable medicine expert","zh":"藥師"},"物理治療師":{"en":"physical therapist, caring rehabilitation specialist","zh":"物理治療師"},"牙醫師":{"en":"dentist in clinic, professional dental specialist","zh":"牙醫師"},"營養師":{"en":"nutritionist, healthy lifestyle expert","zh":"營養師"},"心理師":{"en":"psychologist, calm empathetic counsellor","zh":"心理師"},"檢驗師":{"en":"medical laboratory scientist, precise lab professional","zh":"檢驗師"},"美容師":{"en":"beautician in clean uniform, gentle skincare specialist","zh":"美容師"},"美髮師":{"en":"hairstylist with scissors, stylish salon professional","zh":"美髮師"},"美甲師":{"en":"nail artist, delicate manicure specialist","zh":"美甲師"},"芳療師":{"en":"aromatherapist, calm spa professional","zh":"芳療師"},"醫美諮詢師":{"en":"aesthetic medicine consultant, elegant professional","zh":"醫美諮詢師"},"造型師":{"en":"stylist, fashionable image consultant","zh":"造型師"},"化妝師":{"en":"makeup artist, skilled beauty professional","zh":"化妝師"},"紋繡師":{"en":"permanent makeup artist, precise beauty technician","zh":"紋繡師"},"主廚":{"en":"executive chef in whites, skilled culinary master","zh":"主廚"},"甜點師":{"en":"pastry chef, creative dessert artist","zh":"甜點師"},"咖啡師":{"en":"barista, skilled coffee artisan","zh":"咖啡師"},"調酒師":{"en":"bartender, stylish mixologist","zh":"調酒師"},"服務生":{"en":"waiter, attentive service professional","zh":"服務生"},"店長":{"en":"store manager, warm welcoming leader","zh":"店長"},"麵包師":{"en":"baker, artisan bread maker","zh":"麵包師"},"侍酒師":{"en":"sommelier, elegant wine expert","zh":"侍酒師"},"房仲":{"en":"real estate agent, friendly property professional","zh":"房仲"},"代銷":{"en":"property sales agent, confident sales professional","zh":"代銷"},"地政士":{"en":"land administration agent, precise legal professional","zh":"地政士"},"建築師":{"en":"architect, creative designer with blueprints","zh":"建築師"},"室內設計師":{"en":"interior designer, tasteful space designer","zh":"室內設計師"},"工地主任":{"en":"construction site manager, confident engineer with helmet","zh":"工地主任"},"土木工程師":{"en":"civil engineer, precise infrastructure professional","zh":"土木工程師"},"估價師":{"en":"property appraiser, analytical valuation expert","zh":"估價師"},"教師":{"en":"teacher, warm knowledgeable educator","zh":"教師"},"教授":{"en":"professor, distinguished academic","zh":"教授"},"講師":{"en":"lecturer, engaging public speaker","zh":"講師"},"補習班老師":{"en":"cram school teacher, energetic tutor","zh":"補習班老師"},"幼教老師":{"en":"kindergarten teacher, warm caring educator","zh":"幼教老師"},"健身教練":{"en":"fitness trainer, energetic athletic coach","zh":"健身教練"},"瑜伽老師":{"en":"yoga instructor, calm flexible teacher","zh":"瑜伽老師"},"駕訓教練":{"en":"driving instructor, patient professional coach","zh":"駕訓教練"},"銀行行員":{"en":"bank officer, professional financial clerk","zh":"銀行行員"},"理財顧問":{"en":"financial advisor, trustworthy wealth consultant","zh":"理財顧問"},"保險業務":{"en":"insurance agent, friendly sales professional","zh":"保險業務"},"會計師":{"en":"accountant, precise financial professional","zh":"會計師"},"證券經紀人":{"en":"stock broker, sharp market professional","zh":"證券經紀人"},"律師":{"en":"lawyer in suit, confident legal professional","zh":"律師"},"法官":{"en":"judge in robes, dignified legal authority","zh":"法官"},"法務":{"en":"corporate counsel, precise legal advisor","zh":"法務"},"攝影師":{"en":"photographer with camera, creative visual artist","zh":"攝影師"},"導演":{"en":"film director, visionary creative leader","zh":"導演"},"編劇":{"en":"screenwriter, creative storyteller","zh":"編劇"},"插畫家":{"en":"illustrator, artistic creative professional","zh":"插畫家"},"音樂家":{"en":"musician with instrument, passionate performer","zh":"音樂家"},"演員":{"en":"actor, expressive performer","zh":"演員"},"模特兒":{"en":"fashion model, elegant runway professional","zh":"模特兒"},"直播主":{"en":"live streamer, energetic on-camera host","zh":"直播主"},"網紅":{"en":"influencer, trendy content creator","zh":"網紅"},"記者":{"en":"journalist with microphone, sharp news reporter","zh":"記者"},"主播":{"en":"news anchor, polished broadcast professional","zh":"主播"},"作家":{"en":"writer, thoughtful author","zh":"作家"},"空服員":{"en":"flight attendant, elegant cabin crew","zh":"空服員"},"導遊":{"en":"tour guide, friendly travel professional","zh":"導遊"},"司機":{"en":"driver, professional chauffeur","zh":"司機"},"保全":{"en":"security guard, alert uniformed professional","zh":"保全"},"清潔員":{"en":"cleaner, diligent service worker","zh":"清潔員"},"客服":{"en":"customer service representative, friendly support agent","zh":"客服"},"機長":{"en":"airline captain in uniform, confident pilot","zh":"機長"},"列車長":{"en":"train conductor, professional railway staff","zh":"列車長"},"農夫":{"en":"farmer in field, hardworking agricultural worker","zh":"農夫"},"漁夫":{"en":"fisherman, weathered sea professional","zh":"漁夫"},"機械工程師":{"en":"mechanical engineer, precise industrial professional","zh":"機械工程師"},"電機技師":{"en":"electrical technician, skilled technical worker","zh":"電機技師"},"倉管":{"en":"warehouse manager, organised logistics professional","zh":"倉管"},"物流司機":{"en":"delivery driver, reliable logistics worker","zh":"物流司機"},"工廠作業員":{"en":"factory worker, focused production operator","zh":"工廠作業員"},"品管員":{"en":"quality inspector, detail-oriented checker","zh":"品管員"}},"PRODUCT_DESIGNS":{"產品主圖":{"en":"hero product shot, centered product on clean background, soft studio light; ideas: floating product with soft shadow / product on pedestal with light beam / macro detail close-up","zh":"產品主圖，置中乾淨背景；構想：懸浮柔影／底座光束／微距細節"},"電商海報":{"en":"e-commerce poster, bold headline area, product hero, clean commercial layout; ideas: split layout with product left / full-bleed lifestyle background / minimal grid with price tag area","zh":"電商海報，大標區＋主角產品；構想：左右分割／滿版情境／極簡格線"},"限時優惠海報":{"en":"limited-time sale poster, urgent bold typography space, product hero, warm energetic colours; ideas: countdown banner strip / flash burst badge / buy-one-get-one duo layout","zh":"限時優惠海報，醒目促銷區；構想：倒數橫條／爆發徽章／買一送一雙品"},"成分功效圖":{"en":"ingredient benefits infographic, product with ingredient callouts, clean diagram layout; ideas: radial ingredient wheel / ingredient macro bubbles / layered cross-section","zh":"成分功效圖，成分標註圖解；構想：放射成分輪／成分氣泡／分層剖面"},"使用步驟圖":{"en":"how-to steps infographic, numbered steps with product in use, clear sequential layout; ideas: horizontal step strip / circular step flow / before-during-after trio","zh":"使用步驟圖，編號步驟圖解；構想：橫向步驟條／圓形流程／三格對照"},"前後對比圖":{"en":"before-and-after comparison layout, split frame, same angle and lighting; ideas: vertical split slider / side-by-side duo / magnifier zoom circle","zh":"前後對比圖，同角度分割對照；構想：直式滑桿／左右並排／放大鏡圓框"},"包裝設計":{"en":"packaging design mockup, premium box and bottle, studio product lighting; ideas: matte minimal box / metallic foil accents / eco kraft texture","zh":"包裝設計，高級盒瓶打樣；構想：霧面極簡／金屬燙金／環保牛皮"},"禮盒設計":{"en":"gift box design, elegant presentation set, ribbon and premium unboxing; ideas: drawer box with velvet tray / magnetic flap with gold seal / seasonal limited edition","zh":"禮盒設計，優雅禮盒組；構想：抽屜絲絨內托／磁吸金封／季節限定"},"DM傳單":{"en":"DM flyer, A5 print layout, headline, product photo, store info block; ideas: single product hero / three-product combo / coupon tear-off strip","zh":"DM 傳單，A5 印刷版式；構想：單品主打／三品組合／優惠券撕條"},"社群貼文圖":{"en":"social post graphic, square 1:1, bold hook headline, product hero, brand logo corner; ideas: carousel first card / quote card / user photo frame","zh":"社群貼文圖，方形 1:1；構想：輪播首圖／金句卡／用戶實拍框"},"限動直式圖":{"en":"vertical story graphic, 9:16, top headline, product centre, swipe-up space; ideas: poll sticker layout / countdown sticker / behind-the-scenes strip","zh":"限動直式圖，9:16 直式；構想：投票貼紙／倒數貼紙／幕後花絮條"},"電商詳情頁":{"en":"e-commerce detail page, long scroll layout, product hero, benefits, steps, reviews; ideas: storytelling scroll / ingredient deep dive / FAQ accordion blocks","zh":"電商詳情頁，長滾動版式；構想：故事滾動／成分深挖／問答區塊"},"廣告橫幅":{"en":"ad banner, wide horizontal layout, product right, headline left, CTA button space; ideas: gradient background / lifestyle photo band / minimal white space","zh":"廣告橫幅，橫式版式；構想：漸層背景／情境照片帶／留白極簡"},"型錄內頁":{"en":"catalogue spread, editorial grid, product photos with specs, elegant typography; ideas: full-page hero / product family grid / lifestyle editorial","zh":"型錄內頁，編輯式格線；構想：滿版主圖／產品家族格／生活編輯風"},"標籤貼紙":{"en":"label and sticker design, clean typography, brand mark, small product label; ideas: minimal white label / vintage kraft label / holographic foil sticker","zh":"標籤貼紙，乾淨字體品牌標；構想：極簡白標／復古牛皮／幻彩燙金貼"},"展示架海報":{"en":"retail display poster, in-store standee, product hero at eye level, bold brand; ideas: shelf talker strip / floor standee / window display","zh":"展示架海報，門市立牌；構想：貨架插卡／落地立牌／櫥窗展示"},"開箱圖":{"en":"unboxing flat lay, products arranged neatly, tissue and ribbon, top-down view; ideas: grid flat lay / unboxing sequence / gift wrap reveal","zh":"開箱圖，俯視整齊擺放；構想：格狀平鋪／開箱步驟／拆禮揭曉"},"情境生活圖":{"en":"lifestyle scene, product in real daily life, natural light, candid moment; ideas: morning routine / travel companion / desk essentials","zh":"情境生活圖，真實日常場景；構想：晨間儀式／旅行夥伴／桌面必備"},"節慶主題圖":{"en":"festive themed graphic, seasonal decorations, product as gift centrepiece; ideas: lunar new year red gold / christmas warm lights / mid-autumn moonlight","zh":"節慶主題圖，節日裝飾；構想：新年紅金／聖誕暖光／中秋月光"},"新品發表圖":{"en":"new launch announcement, dramatic reveal lighting, product centre stage; ideas: curtain reveal / spotlight stage / teaser silhouette","zh":"新品發表圖，戲劇揭曉光；構想：布幕揭曉／聚光舞台／剪影預告"},"聯名限定圖":{"en":"collaboration limited edition, dual brand visual, special edition packaging; ideas: split brand halves / co-branded pattern / numbered edition badge","zh":"聯名限定圖，雙品牌視覺；構想：左右品牌半／聯名圖紋／限量編號徽章"},"試用裝圖":{"en":"trial size product graphic, small cute packaging, try-me callout; ideas: mini set trio / sample sachet fan / travel kit flat lay","zh":"試用裝圖，小巧試用包裝；構想：迷你三件組／試用包扇形／旅行組平鋪"},"品牌故事圖":{"en":"brand story visual, founder portrait, heritage timeline, warm editorial tone; ideas: timeline strip / founder quote card / workshop behind scenes","zh":"品牌故事圖，創辦人＋品牌歷程；構想：時間軸／創辦人金句卡／工坊幕後"},"門市招牌圖":{"en":"storefront signage graphic, bold store sign, inviting entrance, brand colours; ideas: night neon sign / daytime clean facade / window poster","zh":"門市招牌圖，醒目店面招牌；構想：夜間霓虹／日間乾淨門面／櫥窗海報"},"價格標籤圖":{"en":"price tag design, bold price, product photo, clean retail layout; ideas: hanging tag / shelf talker / sticker label","zh":"價格標籤圖，大字價格；構想：吊牌／貨架卡／貼紙標籤"},"會員招募圖":{"en":"membership recruitment poster, inviting benefits, brand colours, clear CTA; ideas: tier benefits grid / join now banner / VIP card mockup","zh":"會員招募圖，入會好處；構想：等級權益格／立即加入橫幅／VIP 卡示意"},"限時倒數圖":{"en":"countdown poster, urgent timer, bold numbers, dramatic light; ideas: big timer digits / last chance banner / flash sale clock","zh":"限時倒數圖，倒數計時；構想：大字計時／最後機會橫幅／快閃時鐘"},"門市海報":{"en":"storefront poster, large display, brand hero, window-ready layout; ideas: window decal / door poster / sidewalk stand","zh":"門市海報，大型展示；構想：櫥窗貼／門口海報／落地立牌"},"展架設計":{"en":"exhibition stand design, tall backdrop, product showcase, event branding; ideas: roll-up banner / backdrop wall / booth display","zh":"展架設計，活動背板；構想：易拉展／背板牆／攤位展示"},"吊牌設計":{"en":"hang tag design, premium card, brand logo, product details; ideas: kraft minimal / foil luxury / shaped die-cut","zh":"吊牌設計，精品卡片；構想：牛皮極簡／燙金奢華／造型模切"},"名片設計":{"en":"business card design, elegant layout, logo and contact, premium finish; ideas: minimal front / foil back / textured paper","zh":"名片設計，優雅版式；構想：極簡正面／燙金背面／質感紙材"},"邀請卡":{"en":"invitation card design, elegant event layout, gold accents, formal type; ideas: envelope set / gold foil / floral border","zh":"邀請卡，典雅活動版式；構想：信封套組／燙金／花卉邊框"},"優惠券":{"en":"coupon design, bold discount, clear terms, tear-off style; ideas: perforated edge / QR code / limited-time stamp","zh":"優惠券，大字折扣；構想：撕線邊／QR 碼／限時印章"},"禮品卡":{"en":"gift card design, premium festive layout, brand ribbon, elegant type; ideas: envelope gift / gold ribbon / seasonal art","zh":"禮品卡，高級節慶版式；構想：信封禮品／金緞帶／季節插畫"},"品牌牆":{"en":"brand wall design, logo wall, immersive backdrop, photo spot; ideas: neon logo / product shelf wall / step-and-repeat","zh":"品牌牆，LOGO 牆；構想：霓虹 LOGO／產品陳列牆／拍照背板"},"社群封面圖":{"en":"social cover image, wide banner, brand hero, profile-ready; ideas: hero product wide / lifestyle banner / minimal brand mark","zh":"社群封面圖，寬版橫幅；構想：主角產品寬幅／生活橫幅／極簡品牌標誌"}},"MOODS":{"溫暖":{"en":"warm emotional tone, gentle heartfelt atmosphere","zh":"溫暖，溫柔動人"},"感動":{"en":"deeply moving tone, tearful heartfelt emotion","zh":"感動，催淚真摯"},"浪漫":{"en":"romantic mood, soft dreamy affection","zh":"浪漫，柔美夢幻"},"歡樂":{"en":"joyful upbeat mood, bright cheerful energy","zh":"歡樂，明亮歡快"},"勵志":{"en":"inspiring motivational tone, uplifting determined energy","zh":"勵志，振奮人心"},"寧靜":{"en":"serene calm mood, peaceful quiet atmosphere","zh":"寧靜，平和安靜"},"神秘":{"en":"mysterious enigmatic mood, subtle intrigue","zh":"神秘，引人好奇"},"緊張":{"en":"tense suspenseful mood, rising anxiety","zh":"緊張，懸疑壓迫"},"懸疑":{"en":"suspenseful thriller mood, dark uncertainty","zh":"懸疑，暗黑未知"},"悲傷":{"en":"sorrowful melancholic tone, quiet grief","zh":"悲傷，靜靜的哀傷"},"孤獨":{"en":"lonely solitary mood, quiet isolation","zh":"孤獨，安靜的孤單"},"希望":{"en":"hopeful optimistic tone, light breaking through","zh":"希望，樂觀曙光"},"夢幻":{"en":"dreamlike ethereal mood, soft surreal glow","zh":"夢幻，空靈超現實"},"懷舊":{"en":"nostalgic wistful mood, warm faded memories","zh":"懷舊，溫暖泛黃回憶"},"史詩":{"en":"epic grand tone, sweeping majestic scale","zh":"史詩，宏大壯闊"},"幽默":{"en":"humorous playful tone, light witty charm","zh":"幽默，輕鬆詼諧"},"療癒":{"en":"healing comforting mood, soft soothing calm","zh":"療癒，溫柔安撫"},"莊嚴":{"en":"solemn dignified tone, grave respectful atmosphere","zh":"莊嚴，肅穆尊貴"},"青春":{"en":"youthful vibrant mood, fresh energetic spirit","zh":"青春，清新活力"},"憂鬱":{"en":"melancholic blue mood, quiet longing","zh":"憂鬱，淡淡的惆悵"},"震撼":{"en":"awe-inspiring powerful tone, breathtaking impact","zh":"震撼，驚人衝擊"},"溫馨":{"en":"cozy heartwarming tone, intimate family warmth","zh":"溫馨，親密家庭暖意"},"熱血":{"en":"passionate fiery tone, bold determined energy","zh":"熱血，激昂堅定"},"冷峻":{"en":"cold austere mood, stark restrained tension","zh":"冷峻，冷冽克制"},"詩意":{"en":"poetic lyrical mood, elegant contemplative beauty","zh":"詩意，優雅沉思"},"童趣":{"en":"playful childlike wonder, bright innocent joy","zh":"童趣，天真爛漫"},"奢華":{"en":"luxurious opulent mood, rich elegant indulgence","zh":"奢華，華貴享受"},"親密":{"en":"intimate tender mood, close quiet connection","zh":"親密，溫柔靠近"},"自由":{"en":"free liberating mood, open airy expansiveness","zh":"自由，開闊解放"},"堅定":{"en":"resolute steadfast tone, quiet unshakable strength","zh":"堅定，沉穩不移"}},"SCENARIOS":{"美容保養":{"en":"a premium beauty salon, elegant treatment room, skincare products on display","zh":"美容保養，高級美容室、保養品陳列"},"醫美診所":{"en":"a modern medical aesthetic clinic, clean white treatment room, professional equipment","zh":"醫美診所，現代化診間、專業儀器"},"美髮沙龍":{"en":"a stylish hair salon, mirrors and styling chairs, warm modern interior","zh":"美髮沙龍，時尚沙龍、鏡面與造型椅"},"美甲美睫":{"en":"a chic nail and lash studio, delicate tools, soft bright lighting","zh":"美甲美睫，精緻工作台、明亮柔光"},"房地產":{"en":"a luxury property showroom, bright modern living room, city view through windows","zh":"房地產，豪宅樣品屋、明亮客廳"},"地產":{"en":"a real estate development site, modern residential towers, architectural models and blueprints","zh":"地產，開發建案、住宅大樓與建築模型"},"房產":{"en":"a property sales centre, bright model home interior, agent presenting a home","zh":"房產，售屋中心、樣品屋與房仲介紹"},"室內設計":{"en":"a designer interior space, curated furniture, warm natural materials","zh":"室內設計，設計師空間、質感家具"},"餐飲餐廳":{"en":"an elegant restaurant, beautifully plated dishes, warm ambient dining light","zh":"餐飲餐廳，精緻擺盤、溫暖用餐光"},"咖啡廳":{"en":"a cozy cafe, coffee cups and latte art, soft window light","zh":"咖啡廳，溫馨咖啡館、窗光拉花"},"夜市小吃":{"en":"a lively night market food stall, steam and neon signs, bustling crowd","zh":"夜市小吃，熱鬧夜市攤位、蒸氣霓虹"},"服飾時尚":{"en":"a fashion boutique, clothing racks and mirrors, chic editorial style","zh":"服飾時尚，精品服飾店、時尚陳列"},"珠寶精品":{"en":"a luxury jewelry boutique, sparkling gems in glass cases, elegant spotlights","zh":"珠寶精品，高級珠寶店、璀璨展示櫃"},"婚禮婚紗":{"en":"a romantic wedding venue, white flowers and soft light, bridal elegance","zh":"婚禮婚紗，浪漫婚禮場地、白花柔光"},"健身房":{"en":"a modern gym, fitness equipment, energetic bright training space","zh":"健身房，現代健身房、明亮訓練空間"},"醫療診所":{"en":"a clean modern clinic, professional medical staff, bright sterile interior","zh":"醫療診所，乾淨明亮診所、專業醫護"},"牙科診所":{"en":"a bright modern dental clinic, clean treatment chair, professional care","zh":"牙科診所，明亮牙科診間、專業照護"},"教育補習":{"en":"a bright modern classroom, teacher and students, warm learning atmosphere","zh":"教育補習，明亮教室、溫暖學習氛圍"},"科技產品":{"en":"a sleek tech product studio, minimalist backdrop, glowing device display","zh":"科技產品，極簡科技攝影棚、發光產品"},"3C電商":{"en":"a vibrant e-commerce live studio, gadgets on display, bright commercial lighting","zh":"3C 電商，直播帶貨棚、明亮商業光"},"汽車展示":{"en":"a premium car showroom, polished car under spotlights, sleek reflective floor","zh":"汽車展示，高級車展間、聚光燈車身"},"旅遊民宿":{"en":"a scenic travel homestay, mountain view balcony, warm cozy interior","zh":"旅遊民宿，山景民宿陽台、溫馨室內"},"飯店度假":{"en":"a luxury resort hotel, elegant lobby and pool, golden resort light","zh":"飯店度假，豪華度假飯店、金色光線"},"寵物美容":{"en":"a bright pet grooming salon, happy pets, clean cheerful interior","zh":"寵物美容，明亮寵物沙龍、開心毛孩"},"親子樂園":{"en":"a colourful family play park, children playing, joyful bright atmosphere","zh":"親子樂園，繽紛親子樂園、歡樂明亮"},"農業農產":{"en":"a lush farm field, fresh produce harvest, golden natural sunlight","zh":"農業農產，豐收農田、新鮮蔬果"},"工業製造":{"en":"a modern factory floor, precision machinery, clean industrial lighting","zh":"工業製造，現代工廠、精密機械"},"金融保險":{"en":"a premium financial office, glass meeting room, confident professional atmosphere","zh":"金融保險，高級金融辦公室、專業氛圍"},"律師事務所":{"en":"an elegant law office, dark wood and bookshelves, dignified professional light","zh":"律師事務所，典雅律師事務所、莊重專業"},"電商直播":{"en":"a lively live commerce studio, host presenting products, bright ring light","zh":"電商直播，熱鬧直播間、明亮環形燈"},"美妝保養直播":{"en":"a beauty live studio, skincare products and mirror, soft flattering light","zh":"美妝保養直播，美妝直播間、柔和美顏光"},"運動用品":{"en":"a dynamic sports store, athletic gear on display, energetic modern lighting","zh":"運動用品，動感運動用品店、明亮活力"}},"GENDERS":{"男":{"en":"male","zh":"男"},"女":{"en":"female","zh":"女"},"無":{"en":"","zh":"無（不指定性別）"}},"SKIN_TYPES":{"光滑細緻":{"en":"smooth refined skin, even tone, soft glow","zh":"光滑細緻，膚色均勻，柔亮光采"},"自然毛孔":{"en":"natural skin with visible pores, realistic texture, subtle imperfections","zh":"自然毛孔，肌膚紋理真實，帶細微不完美"},"乾性缺水":{"en":"dry skin, slightly dull, fine dry lines, matte texture","zh":"乾性缺水，膚色略暗沉，帶細乾紋，霧面質感"},"油性光澤":{"en":"oily skin, natural sheen on the T-zone, dewy glow","zh":"油性光澤，T 字部位自然油光，水潤光澤"},"混合性":{"en":"combination skin, dewy T-zone, matte cheeks, balanced texture","zh":"混合性，T 字水潤、雙頰霧面，質感均衡"},"敏感泛紅":{"en":"sensitive skin, gentle flush on the cheeks, soft delicate texture","zh":"敏感泛紅，雙頰微微泛紅，質地柔嫩細緻"},"熟齡細紋":{"en":"mature skin, fine lines around the eyes, graceful ageing texture","zh":"熟齡細紋，眼周細紋，優雅歲月質感"},"痘痘肌":{"en":"acne-prone skin, a few visible blemishes, natural uneven texture","zh":"痘痘肌，少量可見瑕疵，肌膚紋理自然不均"},"曬後小麥":{"en":"sun-kissed tanned skin, warm golden tone, healthy glow","zh":"曬後小麥，暖金膚色，健康光采"},"雀斑":{"en":"freckled skin, light freckles across the nose and cheeks, natural charm","zh":"雀斑，鼻樑雙頰淡雀斑，自然魅力"},"素顏自然":{"en":"bare skin, no makeup, fresh natural look, real texture","zh":"素顏自然，無妝感，清新真實肌膚"},"精緻妝感":{"en":"flawless makeup, polished base, defined brows and lips, camera-ready","zh":"精緻妝感，底妝精緻，眉唇分明，上鏡妝容"}},"AGE_GROUPS":{"嬰兒":{"en":"a baby, soft round cheeks, delicate skin","zh":"嬰兒，臉頰圓潤柔軟，肌膚細嫩"},"幼兒":{"en":"a toddler, chubby cheeks, bright curious eyes","zh":"幼兒，臉頰圓潤，眼神明亮好奇"},"兒童":{"en":"a child, youthful fresh face, innocent bright eyes","zh":"兒童，臉龐年輕清新，眼神天真明亮"},"青少年":{"en":"a teenager, youthful fresh face, energetic expression","zh":"青少年，臉龐年輕有朝氣，表情有活力"},"20歲初":{"en":"in their early 20s","zh":"20歲初，年輕有朝氣"},"20歲末":{"en":"in their late 20s","zh":"20歲末，青春成熟交界"},"30歲初":{"en":"in their early 30s","zh":"30歲初，輕熟有神采"},"30歲末":{"en":"in their late 30s","zh":"30歲末，成熟穩重"},"40歲":{"en":"in their 40s","zh":"40歲，成熟有氣場"},"50歲":{"en":"in their 50s","zh":"50歲，沉穩有韻味"},"60歲":{"en":"in their 60s","zh":"60歲，優雅有歲月感"},"70歲以上":{"en":"in their 70s or older","zh":"70歲以上，慈祥有故事感"}},"NEGATIVE_PROMPTS":{"模糊低清":{"en":"blurry, low resolution, out of focus","zh":"模糊低清"},"變形肢體":{"en":"deformed body, distorted limbs, bad anatomy","zh":"變形肢體"},"多餘手指":{"en":"extra fingers, missing fingers, deformed hands","zh":"多餘手指"},"文字錯字":{"en":"misspelled text, garbled letters, wrong characters","zh":"文字錯字"},"過度飽和":{"en":"over-saturated, garish colours, HDR look","zh":"過度飽和"},"塑膠皮膚":{"en":"plastic skin, over-smoothed skin, wax-like texture","zh":"塑膠皮膚"},"AI感":{"en":"AI-generated look, uncanny valley, fake","zh":"AI感"},"CGI感":{"en":"CGI, 3D render, cartoon, illustration","zh":"CGI感"},"畫面失真":{"en":"distorted image, warped perspective, glitch","zh":"畫面失真"},"裁切不全":{"en":"cropped subject, cut-off limbs, bad framing","zh":"裁切不全"},"重複元素":{"en":"duplicated elements, repeated patterns, clones","zh":"重複元素"},"過度修圖":{"en":"over-retouched, perfect symmetry, artificial lighting","zh":"過度修圖"},"臉部變形":{"en":"deformed face, asymmetrical facial features, distorted jawline","zh":"臉部變形"},"眼睛異常":{"en":"crossed eyes, uneven pupils, deformed eyes, extra eyes","zh":"眼睛異常"},"牙齒異常":{"en":"deformed teeth, extra teeth, missing teeth, unnatural smile","zh":"牙齒異常"},"頭髮穿模":{"en":"hair clipping through body, fused hair strands, floating hair","zh":"頭髮穿模"},"衣服穿模":{"en":"clothing clipping through skin, fused fabric, impossible garment folds","zh":"衣服穿模"},"產品變形":{"en":"deformed product, warped bottle shape, distorted packaging","zh":"產品變形"},"LOGO扭曲":{"en":"distorted logo, warped brand mark, incorrect logo letters","zh":"LOGO扭曲"},"浮水印":{"en":"watermark, stock photo watermark, signature overlay","zh":"浮水印"},"邊框黑邊":{"en":"black borders, letterbox bars, unwanted frame edges","zh":"邊框黑邊"},"雜訊噪點":{"en":"excessive noise, grainy artifacts, compression artifacts","zh":"雜訊噪點"},"過曝死白":{"en":"blown-out highlights, overexposed white areas, lost detail","zh":"過曝死白"},"欠曝死黑":{"en":"crushed blacks, underexposed shadows, muddy darkness","zh":"欠曝死黑"},"色偏偏色":{"en":"colour cast, wrong white balance, tinted skin tones","zh":"色偏偏色"},"皮膚油光":{"en":"oily shiny skin, greasy forehead glare, harsh specular highlights","zh":"皮膚油光"},"毛孔過度粗大":{"en":"exaggerated pores, rough bumpy skin texture, acne-like bumps","zh":"毛孔過度粗大"},"皺紋誇大":{"en":"exaggerated wrinkles, aged skin beyond subject age, deep creases","zh":"皺紋誇大"},"年齡誤判":{"en":"wrong age appearance, childlike adult face, overly aged face","zh":"年齡誤判"},"性別特徵混淆":{"en":"confused gender features, mismatched facial structure","zh":"性別特徵混淆"},"人物複製臉":{"en":"identical cloned faces, duplicate people, same face repeated","zh":"人物複製臉"},"背景雜亂":{"en":"cluttered background, messy distracting backdrop, chaotic props","zh":"背景雜亂"},"路人入鏡":{"en":"random bystanders, unwanted strangers in background, photobombers","zh":"路人入鏡"},"招牌亂字":{"en":"garbled signage, nonsense shop signs, unreadable billboards","zh":"招牌亂字"},"手持物品融合":{"en":"fused handheld object, fingers merged into product, melting grip","zh":"手持物品融合"},"飾品變形":{"en":"deformed jewellery, warped earrings, fused necklace chains","zh":"飾品變形"},"眼鏡反光遮眼":{"en":"glasses glare hiding eyes, opaque lens reflections","zh":"眼鏡反光遮眼"},"影子錯誤":{"en":"wrong shadows, floating shadow, shadow in wrong direction","zh":"影子錯誤"},"反射錯誤":{"en":"incorrect mirror reflection, mismatched reflected face, impossible reflections","zh":"反射錯誤"},"建築透視錯誤":{"en":"warped architecture, bent walls, impossible building perspective","zh":"建築透視錯誤"},"動物變形":{"en":"deformed animal, extra legs, distorted animal anatomy","zh":"動物變形"},"食物不新鮮感":{"en":"unappetising food, stale dull food colours, artificial plastic food","zh":"食物不新鮮感"}},"BODY_TYPES":{"纖細修長":{"en":"slim and tall, slender graceful build","zh":"纖細修長"},"勻稱標準":{"en":"well-proportioned, balanced average build","zh":"勻稱標準"},"健壯結實":{"en":"strong and sturdy, solid build","zh":"健壯結實"},"肌肉線條":{"en":"muscular, defined muscle lines, athletic","zh":"肌肉線條"},"豐滿曲線":{"en":"curvy, full graceful figure","zh":"豐滿曲線"},"嬌小玲瓏":{"en":"petite, small delicate build","zh":"嬌小玲瓏"},"高挑模特":{"en":"tall model-like build, long legs, elegant posture","zh":"高挑模特"},"圓潤親和":{"en":"soft rounded build, warm approachable presence","zh":"圓潤親和"},"運動員體格":{"en":"athletic build, toned and agile","zh":"運動員體格"},"孕婦":{"en":"pregnant, gentle rounded belly, soft maternal glow","zh":"孕婦"},"壯碩魁梧":{"en":"broad and imposing, large powerful build","zh":"壯碩魁梧"},"清瘦少年":{"en":"slim youthful build, lean and fresh","zh":"清瘦少年"}},"PRODUCT_BACKGROUNDS":{"深藍絲絨":{"en":"deep blue velvet backdrop, golden light beam, gold dust particles, luxury","zh":"深藍絲絨，金色光束、金粉微粒、奢華"},"香檳金":{"en":"champagne gold backdrop, soft golden glow, elegant premium","zh":"香檳金，柔和金光、高級優雅"},"大理石":{"en":"white marble surface, subtle grey veins, clean premium","zh":"大理石，白底灰紋、乾淨高級"},"白色極簡":{"en":"clean white minimal backdrop, soft shadows, airy","zh":"白色極簡，柔和陰影、清爽"},"漸層粉":{"en":"soft pink gradient backdrop, dreamy pastel light","zh":"漸層粉，夢幻粉彩光"},"自然木紋":{"en":"natural wood texture, warm grain, cosy rustic","zh":"自然木紋，溫暖木紋、質樸"},"陽光窗邊":{"en":"sunlit window side, soft daylight, sheer curtains, fresh","zh":"陽光窗邊，柔和日光、薄紗窗簾、清新"},"戶外花園":{"en":"outdoor garden, green leaves, soft bokeh, fresh air","zh":"戶外花園，綠葉、柔和散景、清新空氣"},"霓虹夜景":{"en":"neon night city backdrop, cyan and magenta glow, futuristic","zh":"霓虹夜景，青藍品紅光、未來感"},"雲朵天空":{"en":"soft cloudy sky, dreamy white clouds, airy light","zh":"雲朵天空，柔軟白雲、輕盈光線"},"絲綢緞面":{"en":"silk satin drape, smooth lustre, elegant folds","zh":"絲綢緞面，光澤滑順、優雅垂墜"},"水波紋":{"en":"water ripple surface, aqua reflections, fresh cool","zh":"水波紋，水藍倒影、清涼"},"沙漠":{"en":"desert dunes, warm golden sand, vast open light","zh":"沙漠，金色沙丘、遼闊光線"},"雪地":{"en":"snow field, pure white, crisp cool light","zh":"雪地，純白、清冷光線"},"復古磚牆":{"en":"vintage brick wall, warm texture, retro charm","zh":"復古磚牆，溫暖質感、復古魅力"},"奢華黑金":{"en":"luxury black and gold backdrop, dark velvet, gold accents, premium","zh":"奢華黑金，深黑絲絨、金色點綴、高級"},"玫瑰金鏡面":{"en":"rose gold mirror surface, soft reflections, feminine luxury","zh":"玫瑰金鏡面，柔和倒影、女性奢華"},"翡翠綠絲絨":{"en":"emerald green velvet backdrop, rich jewel tone, golden rim light","zh":"翡翠綠絲絨，寶石色調、金色邊光"},"霧面奶茶色":{"en":"matte milk-tea beige backdrop, warm neutral, soft shadow","zh":"霧面奶茶色，溫暖中性、柔和陰影"},"冰藍水晶":{"en":"ice blue crystal backdrop, sparkling facets, cool brilliance","zh":"冰藍水晶，閃耀切面、清冷璀璨"},"櫻花粉霧":{"en":"cherry blossom pink mist, falling petals, romantic soft light","zh":"櫻花粉霧，花瓣飄落、浪漫柔光"},"薰衣草紫":{"en":"lavender purple backdrop, dreamy haze, gentle glow","zh":"薰衣草紫，夢幻霧氣、柔和光暈"},"黑曜石鏡面":{"en":"black obsidian mirror surface, sharp reflections, dramatic","zh":"黑曜石鏡面，銳利倒影、戲劇感"},"珍珠母貝":{"en":"mother of pearl iridescent backdrop, rainbow sheen, elegant","zh":"珍珠母貝，虹彩光澤、優雅"},"金箔紋理":{"en":"gold foil texture backdrop, cracked gilding, opulent","zh":"金箔紋理，裂紋貼金、華麗"},"銀河星空":{"en":"galaxy starry backdrop, nebula glow, cosmic depth","zh":"銀河星空，星雲光暈、宇宙深邃"},"深海藍光":{"en":"deep sea blue backdrop, underwater light rays, bubbles","zh":"深海藍光，水下光束、氣泡"},"晨霧森林":{"en":"morning mist forest, god rays through trees, fresh green","zh":"晨霧森林，林間光束、清新綠意"},"竹林清風":{"en":"bamboo forest backdrop, dappled light, zen calm","zh":"竹林清風，斑駁光影、禪意寧靜"},"日式庭園":{"en":"japanese zen garden, raked sand, maple leaves, serene","zh":"日式庭園，枯山水、楓葉、寧靜"},"歐式宮廷":{"en":"european palace interior, ornate columns, crystal chandelier","zh":"歐式宮廷，華麗柱廊、水晶吊燈"},"現代美術館":{"en":"modern art museum, white walls, spotlight beams, minimal","zh":"現代美術館，白牆、聚光燈、極簡"},"咖啡廳窗景":{"en":"cosy cafe window, warm bokeh lights, lifestyle mood","zh":"咖啡廳窗景，暖色散景、生活感"},"海邊夕陽":{"en":"seaside sunset, golden horizon, gentle waves, warm glow","zh":"海邊夕陽，金色海平線、輕柔海浪"},"山頂雲海":{"en":"mountain summit sea of clouds, sunrise light, majestic","zh":"山頂雲海，日出光線、壯麗"},"瀑布水霧":{"en":"waterfall mist backdrop, fresh spray, lush rocks","zh":"瀑布水霧，清新水氣、翠綠岩石"},"溫泉蒸氣":{"en":"hot spring steam, soft mist, relaxing spa mood","zh":"溫泉蒸氣，柔和霧氣、舒壓療癒"},"實驗室科技":{"en":"high-tech laboratory, glass flasks, blue LED glow, scientific","zh":"實驗室科技，玻璃器皿、藍色燈光、科學感"},"未來太空艙":{"en":"futuristic space station interior, curved white panels, blue light","zh":"未來太空艙，白色曲面、藍色光"},"賽博霓虹牆":{"en":"cyberpunk neon wall, holographic grid, magenta cyan glow","zh":"賽博霓虹牆，全息格線、品紅青藍光"},"水晶吊燈宴會廳":{"en":"crystal chandelier ballroom, golden bokeh, grand luxury","zh":"水晶吊燈宴會廳，金色散景、盛大奢華"},"大理石黑金紋":{"en":"black marble with gold veins, dramatic luxury surface","zh":"大理石黑金紋，戲劇奢華"},"皮革質感":{"en":"premium leather texture backdrop, fine grain, warm brown","zh":"皮革質感，細膩紋理、暖棕色"},"天鵝絨紅":{"en":"deep red velvet backdrop, theatrical, rich and bold","zh":"天鵝絨紅，劇場感、濃郁大膽"},"莫蘭迪灰藍":{"en":"morandi grey-blue backdrop, muted elegant tones, calm","zh":"莫蘭迪灰藍，低飽和優雅、沉靜"},"奶油黃暖陽":{"en":"creamy yellow backdrop, warm sunlight patches, cheerful","zh":"奶油黃暖陽，暖陽光斑、明亮愉悅"},"薄荷綠清新":{"en":"mint green backdrop, fresh clean light, airy minimal","zh":"薄荷綠清新，清爽光線、輕盈極簡"},"焦糖琥珀光":{"en":"caramel amber glow backdrop, warm honey light, rich depth","zh":"焦糖琥珀光，蜂蜜暖光、濃郁層次"},"極光夜空":{"en":"aurora borealis night sky, green purple ribbons, magical","zh":"極光夜空，綠紫光帶、夢幻"},"煙火慶典":{"en":"fireworks celebration night, golden sparks, festive bokeh","zh":"煙火慶典，金色火花、節慶散景"}},"CAMERAS":{"canon5d3-50":{"en":"Canon EOS 5D Mark III, 50mm f/1.4","zh":"Canon 5D3＋50mm f/1.4，人像／日常"},"canon5d3-2470":{"en":"Canon EOS 5D Mark III, 24-70mm f/2.8","zh":"Canon 5D3＋24-70mm f/2.8，萬用變焦"},"canon7d-1855":{"en":"Canon EOS 7D, 18-55mm f/2.8","zh":"Canon 7D＋18-55mm f/2.8，輕便日常"},"canon7d-50":{"en":"Canon EOS 7D, 50mm f/1.4","zh":"Canon 7D＋50mm f/1.4，人像淺景深"},"canon-r5-85":{"en":"Canon EOS R5, 85mm f/1.2","zh":"Canon R5＋85mm f/1.2，人像鏡皇"},"canon-r6ii-2470":{"en":"Canon EOS R6 Mark II, 24-70mm f/2.8","zh":"Canon R6 II＋24-70mm f/2.8，婚禮／活動"},"canon-r3-70200":{"en":"Canon EOS R3, 70-200mm f/2.8","zh":"Canon R3＋70-200mm f/2.8，運動／長焦"},"canon-r1-50":{"en":"Canon EOS R1, 50mm f/1.2","zh":"Canon R1＋50mm f/1.2，旗艦新聞"},"sony-a7iv-35":{"en":"Sony A7 IV, 35mm f/1.4","zh":"Sony A7 IV＋35mm f/1.4，街拍／紀實"},"sony-a7rv-85":{"en":"Sony A7R V, 85mm f/1.4","zh":"Sony A7R V＋85mm f/1.4，高像素人像"},"sony-a7siii-2470":{"en":"Sony A7S III, 24-70mm f/2.8","zh":"Sony A7S III＋24-70mm f/2.8，低光影片"},"sony-a1ii-70200":{"en":"Sony A1 II, 70-200mm f/2.8","zh":"Sony A1 II＋70-200mm f/2.8，高速運動"},"sony-fx3-35":{"en":"Sony FX3, 35mm f/1.4","zh":"Sony FX3＋35mm f/1.4，電影感手持"},"sony-a6700-1855":{"en":"Sony A6700, 18-55mm","zh":"Sony A6700＋18-55mm，輕便 vlog"},"nikon-z8-2470":{"en":"Nikon Z8, 24-70mm f/2.8","zh":"Nikon Z8＋24-70mm f/2.8，萬用旗艦"},"nikon-z9-70200":{"en":"Nikon Z9, 70-200mm f/2.8","zh":"Nikon Z9＋70-200mm f/2.8，野生／運動"},"nikon-z6iii-50":{"en":"Nikon Z6 III, 50mm f/1.8","zh":"Nikon Z6 III＋50mm f/1.8，日常影片"},"nikon-d850-85":{"en":"Nikon D850, 85mm f/1.4","zh":"Nikon D850＋85mm f/1.4，經典人像"},"fuji-gfx100ii-85":{"en":"Fujifilm GFX100 II, 85mm f/1.7","zh":"Fujifilm GFX100 II＋85mm，中片幅人像"},"fuji-xt5-35":{"en":"Fujifilm X-T5, 35mm f/1.4","zh":"Fujifilm X-T5＋35mm f/1.4，文青街拍"},"fuji-x100vi-23":{"en":"Fujifilm X100VI, 23mm f/2","zh":"Fujifilm X100VI＋23mm f/2，隨身定焦"},"fuji-xh2s-1655":{"en":"Fujifilm X-H2S, 16-55mm f/2.8","zh":"Fujifilm X-H2S＋16-55mm f/2.8，影片主力"},"leica-m11-35":{"en":"Leica M11, 35mm f/1.4","zh":"Leica M11＋35mm f/1.4，旁軸紀實"},"leica-q3-28":{"en":"Leica Q3, 28mm f/1.7","zh":"Leica Q3＋28mm f/1.7，隨身街拍"},"leica-sl3-50":{"en":"Leica SL3, 50mm f/1.4","zh":"Leica SL3＋50mm f/1.4，德味人像"},"panasonic-s5ii-2470":{"en":"Panasonic Lumix S5 II, 24-70mm f/2.8","zh":"Panasonic S5 II＋24-70mm f/2.8，影片性價比"},"panasonic-gh7-1250":{"en":"Panasonic Lumix GH7, 12-50mm","zh":"Panasonic GH7＋12-50mm，M43 影片"},"arri-alexa35-50":{"en":"ARRI Alexa 35, 50mm","zh":"ARRI Alexa 35＋50mm，電影級"},"arri-mini-lf-85":{"en":"ARRI Alexa Mini LF, 85mm","zh":"ARRI Mini LF＋85mm，電影人像"},"red-vraptor-40":{"en":"RED V-Raptor, 40mm","zh":"RED V-Raptor＋40mm，8K 電影"},"red-komodo-35":{"en":"RED Komodo-X, 35mm","zh":"RED Komodo-X＋35mm，輕便電影機"},"sony-venice2-50":{"en":"Sony Venice 2, 50mm","zh":"Sony Venice 2＋50mm，院線電影"},"blackmagic-6kpro-35":{"en":"Blackmagic Pocket 6K Pro, 35mm","zh":"Blackmagic 6K Pro＋35mm，獨立製片"},"iphone-17pro-24":{"en":"iPhone 17 Pro, 24mm","zh":"iPhone 17 Pro＋24mm，手機直拍"},"dji-pocket3-20":{"en":"DJI Osmo Pocket 3, 20mm","zh":"DJI Pocket 3＋20mm，口袋 vlog"},"gopro-15":{"en":"GoPro, 15mm ultra-wide","zh":"GoPro＋15mm 超廣角，運動第一人稱"},"film-35mm":{"en":"35mm film camera, 50mm f/1.4","zh":"35mm 底片機＋50mm f/1.4，膠片顆粒"},"film-medium":{"en":"medium format film camera, 80mm","zh":"中片幅底片機＋80mm，細膩底片"},"anamorphic-40":{"en":"anamorphic cinema camera, 40mm T2","zh":"變形寬銀幕＋40mm T2，電影感光斑"},"macro-100":{"en":"Canon EOS R5, 100mm f/2.8 macro","zh":"R5＋100mm f/2.8 微距，產品特寫"},"superwide-15-35":{"en":"Canon EOS R5, 15-35mm f/2.8","zh":"R5＋15-35mm f/2.8，超廣角風景"},"tele-70-200":{"en":"Sony A7 IV, 70-200mm f/2.8","zh":"A7 IV＋70-200mm f/2.8，壓縮長焦"}},"BRACKET_MOVE":{"push-in":"[Push in]","dolly-in":"[Dolly in]","pull-back":"[Pull back]","pan":"[Pan left]","orbit":"[Orbit]","tilt":"[Tilt up]","crane":"[Crane up]","tracking":"[Tracking shot]"},"TIMELINE_BEATS":""};
+const BRAND_ANCHOR = "XIADISHA 夏蒂紗 brand identity, deep blue velvet and champagne gold luxury skincare aesthetic, premium cinematic beauty look, official website xiadisha.com, benefits only hydration, moisture, dewy glow, radiant softness and skin conditioning, no price, no medical claims";
+const MODEL_LABELS = {
+"muse-video": "Muse 影片（Meta Muse）", "veo31": "Veo 3.1", "veo31-lite": "Veo 3.1 Lite", "seedance25": "Seedance 2.5",
+"seedance25-flash": "Seedance 2.5 Flash", "minimax-h3": "MiniMax H3",
+"kling30": "Kling 3.0", "kling40": "Kling 4.0", "kling40-flash": "Kling 4.0 Flash",
+"wan30": "Wan 3.0", "omni12": "Gemini Omni 1.2", "runway45": "Runway Gen-4.5",
+"luma": "Luma", "luma-ray32": "Luma Ray 3.2", "pixverse6": "PixVerse V6",
+"ltx25": "LTX-2.5", "pika-h3-flex": "Pika H3 Flex", "sora-legacy": "Sora（已停用，僅供舊稿）",
+"utopai-x": "Utopai X", "hyperflow-h3": "HyperFlow H3", "flux3-max": "FLUX 3 Max",
+"heygen-v1": "HeyGen Video 1", "skyreels-v4": "SkyReels V4", "magi2": "MAGI-2",
+"boreal-h3": "Boreal-H3", "grok-imagine15": "Grok Imagine 1.5", "hailuo23": "Hailuo 2.3"
+};
+const MODE_LABELS = {
+"t2i": "文生圖 T2I", "t2v": "文生影 T2V", "i2v": "圖生影（首幀）I2V", "fl2v": "首尾幀 FL2V",
+"r2v": "多參考 R2V", "extend": "續剪 EXTEND"
+};
+
+function tr(text) {
+let out = text || "";
+for (const cn of Object.keys(DATA.CN_TERMS)) out = out.split(cn).join(DATA.CN_TERMS[cn]);
+return out;
+}
+function splitPicks(s) { return s? s.split(",").map(x => x.trim()).filter(Boolean): [];}
+
+/* 九層架構組裝（移植自 shot_architect.py build_layers，邏輯一致） */
+function buildLayers(input) {
+const a = Object.assign({}, input);
+for (const f of ["persona","outfit","mood","scenario","lighting","camera","drama_shot","product_design","job_title","photo_style","render","font","move","skin","age","negative_preset","body","product_bg","text_style"]) {
+if (a[f] === "無") a[f] = "";
+}
+if (a.style === "無") a.style = "";
+const styles = a.style? splitPicks(a.style): ["電影寫實"];
+let packs = styles.filter(s => DATA.STYLES[s]).map(s => DATA.STYLES[s]);
+if (!packs.length) packs = [DATA.STYLES["電影寫實"]];
+const style_en = packs.map(p => p.en).join("; ");
+let visual = packs.map(p => p.visual).join("; ");
+const light_d = packs.map(p => p.light).join("; ");
+let grade = packs.map(p => p.grade).join("; ");
+let neg_style = packs.map(p => p.negative).join(", ");
+
+const level = a.realism || "極致寫實";
+const levelPicks = splitPicks(level).filter(s => DATA.REALISM_LEVELS[s]);
+const realism_visual = levelPicks.length
+? levelPicks.map(s => DATA.REALISM_LEVELS[s].en).join("; ")
+: DATA.REALISM_VISUAL;
+if (styles.some(s => DATA.NON_PHOTO_STYLES.includes(s))) {
+visual = visual + "; " + DATA.CRAFT_VISUAL;
+} else {
+visual = realism_visual + "; " + visual;
+}
+neg_style = [DATA.REALISM_NEGATIVE, neg_style].filter(Boolean).join(", ");
+
+const designPicks = splitPicks(a.product_design).filter(s => DATA.PRODUCT_DESIGNS[s]);
+if (designPicks.length) visual += "; " + designPicks.map(s => DATA.PRODUCT_DESIGNS[s].en).join("; ");
+
+if (a.photo_style && DATA.PHOTOGRAPHER_STYLES[a.photo_style]) visual += "; " + DATA.PHOTOGRAPHER_STYLES[a.photo_style].en;
+if (a.render && DATA.RENDER_ENGINES[a.render]) visual += "; " + DATA.RENDER_ENGINES[a.render].en;
+
+const brand_text = a.brand_text || "";
+if (brand_text) visual += '; brand text "' + brand_text + '" must appear exactly as written, correct spelling, clearly legible';
+const text_content = a.text_content || "";
+if (text_content) visual += '; on-screen text content "' + text_content + '" must appear exactly as written, traditional Chinese characters unchanged, clearly legible, no extra text';
+
+if (a.font && DATA.TEXT_FONTS[a.font]) {
+visual += "; text in " + DATA.TEXT_FONTS[a.font].en;
+if (DATA.TEXT_FONTS[a.font].lang === "TC") visual += "; exact Traditional Chinese text, 100% accurate, no typos, no missing or extra characters";
+}
+const textStylePicks = splitPicks(a.text_style).filter(s => DATA.TEXT_STYLES[s]);
+if (textStylePicks.length) visual += "; text design in " + textStylePicks.map(s => DATA.TEXT_STYLES[s].en).join("; ");
+
+/* 新增 20 選項的英文描述併入畫面層 */
+for (const f of EXTRA_FIELDS) {
+if (f.key === "beat_seconds") continue;
+if (a[f.key] && f.options[a[f.key]]) visual += "; " + f.options[a[f.key]];
+}
+/* 夏蒂紗品牌錨定：每一則提示詞自動帶入 */
+visual += "; " + BRAND_ANCHOR;
+
+a.character = a.character || "";
+if (a.persona && DATA.PERSONAS[a.persona] &&!a.character) a.character = DATA.PERSONAS[a.persona].en;
+if (a.job_title && DATA.JOB_TITLES[a.job_title]) {
+a.character = a.character? DATA.JOB_TITLES[a.job_title].en + ", " + a.character: DATA.JOB_TITLES[a.job_title].en;
+}
+const outfitPicks = splitPicks(a.outfit).filter(s => DATA.OUTFITS[s]);
+if (outfitPicks.length) {
+a.character = (a.character? a.character + ", ": "") + "wearing " + outfitPicks.map(s => DATA.OUTFITS[s].en).join("; ");
+}
+const outfit_custom = a.outfit_custom || "";
+if (outfit_custom) {
+if (a.character.includes("wearing ")) a.character += ", and " + outfit_custom;
+else a.character = (a.character? a.character + ", ": "") + "wearing " + outfit_custom;
+}
+if (a.skin && DATA.SKIN_TYPES[a.skin]) a.character = (a.character? a.character + ", ": "") + DATA.SKIN_TYPES[a.skin].en;
+if (a.age && DATA.AGE_GROUPS[a.age]) a.character = (a.character? a.character + ", ": "") + DATA.AGE_GROUPS[a.age].en;
+if (a.body && DATA.BODY_TYPES[a.body]) a.character = (a.character? a.character + ", ": "") + DATA.BODY_TYPES[a.body].en;
+
+const moodPicks = splitPicks(a.mood).filter(s => DATA.MOODS[s]);
+if (moodPicks.length) grade += ", " + moodPicks.map(s => DATA.MOODS[s].en).join("; ");
+
+a.scene = a.scene || "";
+if (a.scenario && DATA.SCENARIOS[a.scenario] &&!a.scene) a.scene = DATA.SCENARIOS[a.scenario].en;
+if (a.product_bg && DATA.PRODUCT_BACKGROUNDS[a.product_bg]) {
+const bg_en = "with " + DATA.PRODUCT_BACKGROUNDS[a.product_bg].en + " as background";
+a.scene = (a.scene? a.scene + ", ": "") + bg_en;
+}
+
+const negPicks = splitPicks(a.negative_preset).filter(s => DATA.NEGATIVE_PROMPTS[s]);
+const preset = (a.drama_shot && DATA.SHOTS[a.drama_shot])? DATA.SHOTS[a.drama_shot]: {};
+const shot = a.shot? tr(a.shot): (preset.shot || "medium shot");
+const angle = a.angle? tr(a.angle): (preset.angle || "eye-level");
+const move = (a.move && DATA.CAMERA_MOVES[a.move])? DATA.CAMERA_MOVES[a.move].en
+: (a.move? tr(a.move): (preset.move || "slow push-in"));
+const camera = a.camera || "";
+const lens = (camera && DATA.CAMERAS[camera])? DATA.CAMERAS[camera].en: (a.lens? tr(a.lens): "35mm, f/4");
+
+const lightingPicks = splitPicks(a.lighting).filter(s => DATA.LIGHTINGS[s]);
+let lighting;
+if (lightingPicks.length) lighting = lightingPicks.map(s => DATA.LIGHTINGS[s].en).join("; ");
+else if (a.lighting) lighting = tr(a.lighting);
+else lighting = light_d;
+
+const gender = a.gender || "無";
+let subject = a.subject || "";
+if (!subject &&!a.character) {
+if (gender === "男") subject = "a man";
+else if (gender === "女") subject = "a woman";
+else subject = (a.mode === "t2v" || a.mode === "t2i")? "a person": "the subject in the reference image";
+} else if ((gender === "男" || gender === "女") && ["a person","a man","a woman"].includes(subject)) {
+subject = gender === "男"? "a man": "a woman";
+}
+
+return {
+mode: a.mode,
+purpose: a.story_purpose || preset.purpose || "",
+subject, character: a.character || "",
+action: a.action || "stands still, subtle natural motion",
+scene: a.scene || "",
+shot, angle, move, move_name: a.move || "", lens, camera,
+realism: level, gender,
+lighting: lighting || "預設", lighting_name: a.lighting || "",
+scenario: a.scenario || "", mood: a.mood || "",
+product_design: a.product_design || "",
+skin: a.skin || "", age: a.age || "", body: a.body || "",
+outfit_custom, product_bg: a.product_bg || "",
+job_title: a.job_title || "", photo_style: a.photo_style || "",
+render: a.render || "", brand_text, text_content, font: a.font || "",
+text_style: a.text_style || "",
+grade, visual, style_en,
+dialogue: a.dialogue || "", audio: a.audio || "", keep: a.keep || "",
+negative: [neg_style, negPicks.map(s => DATA.NEGATIVE_PROMPTS[s].en).join("; "), a.negative || ""].filter(Boolean).join(", "),
+negative_preset: negPicks.join(", ")
+};
+}
+
+/* 模型轉譯（移植自 shot_architect.py adapt，語法一致） */
+function adapt(model, L) {
+const cine = `${L.shot}, ${L.angle}, ${L.move}. Shot on ${L.lens}.`;
+const parts = [L.character, L.subject].filter(Boolean);
+const subj = parts.length? parts.join(" "): "a person";
+let audio = "";
+if (L.dialogue) audio += `Dialogue: ${L.dialogue}. `;
+if (L.audio) audio += L.audio;
+if (!audio) audio = "No dialogue. Ambient production audio only.";
+const keep = L.keep? ` Keep ${L.keep} unchanged.`: "";
+const neg = L.negative? ` Negative: ${L.negative}.`: "";
+
+if (model === "veo31" || model === "omni12" || model === "veo31-lite") {
+return `${cine} ${subj} ${L.action}. ${L.scene}. ${L.visual}. Lighting: ${L.lighting}. Grade: ${L.grade}.${keep}\n\nAudio: ${audio}` + neg;
+}
+if (model === "seedance25" || model === "seedance25-flash") {
+return `${subj} ${L.action} in ${L.scene}. ${cine}\n${L.visual}. Lighting: ${L.lighting}. Grade: ${L.grade}.${keep}\n${audio}\nNo subtitles.` + neg;
+}
+if (model === "minimax-h3") {
+let br = "";
+for (const k of Object.keys(DATA.BRACKET_MOVE)) {
+if (L.move.includes(k)) { br = " " + DATA.BRACKET_MOVE[k]; break;}
+}
+return `Camera: ${L.shot}, ${L.angle}, ${L.move}${br}. Lens ${L.lens}. Character: ${subj}. Reaction: ${L.action}. Environment: ${L.scene}. Lighting: ${L.lighting}. Style: ${L.visual}.${keep} Audio: ${audio}` + neg;
+}
+if (model === "kling40") {
+return `${subj}, ${L.action}, ${L.scene}. Long continuous shot, up to 30 seconds, multiple keyframes. Camera: ${cine} Lighting: ${L.lighting}. Style: ${L.visual}, ${L.grade}.${keep} Audio: ${audio}` + neg;
+}
+if (model === "wan30") {
+return `${subj}, ${L.action}, ${L.scene}. Long shot, up to 30 seconds, one continuous take. Camera: ${cine} Lighting: ${L.lighting}. Style: ${L.visual}, ${L.grade}.${keep} Audio: ${audio}` + neg;
+}
+if (model === "runway45") {
+return `${subj} ${L.action}. ${cine} ${L.scene} responds with natural motion. ${L.visual}, ${L.lighting} motion style.${keep}`;
+}
+if (model === "luma") {
+return `${L.move}. ${subj} ${L.action} in ${L.scene}. ${cine}. Lighting: ${L.lighting}. Style: ${L.visual}, ${L.grade}.${keep}` + neg;
+}
+if (model === "ltx25") {
+return `${L.move}. ${subj} ${L.action} in ${L.scene}. ${cine}. Lighting: ${L.lighting}. Style: ${L.visual}, ${L.grade}.${keep} Audio: ${audio}` + neg;
+}
+if (model === "kling40-flash") {
+return `${subj}, ${L.action}, ${L.scene}. Fast long shot, 3-20 seconds at 720p. Camera: ${cine} Lighting: ${L.lighting}. Style: ${L.visual}, ${L.grade}.${keep} Audio: ${audio}` + neg;
+}
+if (model === "sora-legacy") {
+return `Scene: ${L.scene}. ${L.visual}.\nCinematography: ${cine} Lighting: ${L.lighting}. Grade: ${L.grade}.\nAction beats: ${subj} -- ${L.action}.\nDialogue: ${L.dialogue || "none"}.${keep}` + neg;
+}
+if (model === "utopai-x") {
+return `${subj}, ${L.action}, ${L.scene}. Cinematic filmmaking, character and environment consistency across shots, up to 4K. Camera: ${cine} Lighting: ${L.lighting}. Style: ${L.visual}, ${L.grade}.${keep} Audio: ${audio}` + neg;
+}
+if (model === "hyperflow-h3") {
+return `${subj}, ${L.action}, ${L.scene}. Fast H3 generation, fewer steps, same character control. Camera: ${cine} Lighting: ${L.lighting}. Style: ${L.visual}, ${L.grade}.${keep} Audio: ${audio}` + neg;
+}
+if (DATA.IMAGE_MODELS[model]) {
+const cine_img = `${L.shot}, ${L.angle}. Shot on ${L.lens}.`;
+return `${subj}, ${L.action}, ${L.scene}. Still image, ${DATA.IMAGE_MODELS[model].en}. Camera: ${cine_img} Lighting: ${L.lighting}. Style: ${L.visual}, ${L.grade}.${keep}` + neg;
+}
+if (model === "heygen-v1") {
+return `${subj}, ${L.action}, ${L.scene}. Realistic people, natural speech and lip sync, 2K. Camera: ${cine} Lighting: ${L.lighting}. Style: ${L.visual}, ${L.grade}.${keep} Audio: ${audio}` + neg;
+}
+if (model === "skyreels-v4") {
+return `${subj}, ${L.action}, ${L.scene}. Reference-driven generation, video and audio together, up to 15 seconds at 1080p. Camera: ${cine} Lighting: ${L.lighting}. Style: ${L.visual}, ${L.grade}.${keep} Audio: ${audio}` + neg;
+}
+if (model === "luma-ray32") {
+return `${L.move}. ${subj} ${L.action} in ${L.scene}. Keyframe control, up to 16 keyframes, native HDR, 5 or 10 seconds. ${cine}. Lighting: ${L.lighting}. Style: ${L.visual}, ${L.grade}.${keep}` + neg;
+}
+if (model === "magi2" || model === "boreal-h3") {
+return `${subj}, ${L.action}, ${L.scene}. Image-to-video, strong motion and consistency. Camera: ${cine} Lighting: ${L.lighting}. Style: ${L.visual}, ${L.grade}.${keep} Audio: ${audio}` + neg;
+}
+if (model === "hailuo23") {
+return `${subj}, ${L.action}, ${L.scene}. Quick motion test, 6 or 10 seconds at 768p. Camera: ${cine} Lighting: ${L.lighting}. Style: ${L.visual}, ${L.grade}.${keep} Audio: ${audio}` + neg;
+}
+if (model === "muse-video") {
+return `${subj} ${L.action}. Scene: ${L.scene}. Camera: ${cine} Lighting: ${L.lighting}. Style: ${L.visual}, ${L.grade}.${keep} Audio: ${audio}` + neg;
+}
+/* kling30 / pixverse6 / pika-h3-flex / flux3-max / grok-imagine15 共用語法 */
+return `${subj}, ${L.action}, ${L.scene}. Camera: ${cine} Lighting: ${L.lighting}. Style: ${L.visual}, ${L.grade}.${keep} Audio: ${audio}` + neg;
+}
+
+/* 九層中文拆解（移植自 shot_architect.py explain） */
+function explain(L) {
+const lines = ["\u3010九層拆解\u3011"];
+if (L.purpose) lines.push("L1 戲劇目的：" + L.purpose);
+lines.push("L2 主體：" + L.subject + (L.character? "（角色卡：" + L.character + "）": ""));
+lines.push("L3 動作：" + L.action);
+if (L.scene) lines.push("L4 場景：" + L.scene);
+lines.push(`L5 攝影：${L.shot}／${L.angle}／${L.move}／${L.lens}`);
+lines.push("運鏡效果：" + (L.move_name || "未指定"));
+if (L.camera) lines.push("相機錨定：" + DATA.CAMERAS[L.camera].zh);
+lines.push("L6 光影：" + L.lighting + "；調色：" + L.grade);
+lines.push("L7 風格：" + L.style_en);
+lines.push("L8 音訊：" + (L.dialogue? "有對白": "無對白"));
+lines.push("品牌文字：" + (L.brand_text || "未指定"));
+lines.push("文字內容：" + (L.text_content || "未指定"));
+lines.push("文字字型：" + (L.font || "未指定"));
+lines.push("文字設計風格：" + (L.text_style || "未指定"));
+lines.push("渲染引擎：" + (L.render || "未指定"));
+lines.push("攝影師風格：" + (L.photo_style || "未指定"));
+lines.push("職稱：" + (L.job_title || "未指定"));
+lines.push("產品平面設計：" + (L.product_design || "未指定"));
+lines.push("情緒基調：" + (L.mood || "未指定"));
+lines.push("產業情境：" + (L.scenario || "未指定"));
+lines.push("光線：" + (L.lighting_name || L.lighting || "預設"));
+lines.push("性別：" + (L.gender || "無"));
+lines.push("產品背景：" + (L.product_bg || "未指定"));
+lines.push("身材：" + (L.body || "未指定"));
+lines.push("膚質：" + (L.skin || "未指定"));
+lines.push("歲數：" + (L.age || "未指定"));
+lines.push("負面提示：" + (L.negative_preset || "未指定（僅預設寫實負面錨定）"));
+lines.push("寫實等級：" + (L.realism || "極致寫實") + "（逼真寫實、無 AI 感，專業平面設計師＋專業平面攝影師品質）");
+if (L.keep) lines.push("L9 約束：保持「" + L.keep + "」不變");
+if (["i2v","fl2v","r2v"].includes(L.mode)) lines.push("※ 模式提醒：身份／風格由參考圖承載，文字只寫變化，不重述圖中資訊。");
+lines.push("");
+lines.push("\u3010檢查清單\u3011一鏡頭一動作一種運鏡？角色錨點與聖經一致？" + (L.dialogue? "對白有引號＋指認？": "無對白已註明？"));
+return lines.join("\n");
+}
+
+
+/* ================================================================
+   介面建立（選項全部來自 DATA，與規格檔一致）
+   ================================================================ */
+const $ = id => document.getElementById(id);
+const chipState = {};   // id -> Set of selected keys
+let generatorBuilt = false;
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function fieldLabel(text, hint) {
+  const l = el("label", "field", text);
+  if (hint) l.appendChild(el("span", "hint", hint));
+  return l;
+}
+function wrapField(parent, opts) {
+  const w = el("div", "fwrap");
+  w.dataset.tabs = (opts && opts.tabs) || "all";
+  parent.appendChild(w);
+  return w;
+}
+function makeSelect(parent, id, label, options, opts) {
+  opts = opts || {};
+  parent = wrapField(parent, opts);
+  parent.appendChild(fieldLabel(label, opts.hint));
+  const sel = el("select");
+  sel.id = id;
+  if (opts.none !== false) {
+    const o = el("option", null, opts.noneLabel || "無（不指定）");
+    o.value = "";
+    sel.appendChild(o);
+  }
+  for (const opt of options) {
+    if (opt.group) {
+      const g = document.createElement("optgroup");
+      g.label = opt.group;
+      for (const sub of opt.options) {
+        const o = el("option", null, sub.label);
+        o.value = sub.value;
+        g.appendChild(o);
+      }
+      sel.appendChild(g);
+    } else {
+      const o = el("option", null, opt.label);
+      o.value = opt.value;
+      sel.appendChild(o);
+    }
+  }
+  if (opts.value != null) sel.value = opts.value;
+  parent.appendChild(sel);
+  return sel;
+}
+function keysOf(obj) { return Object.keys(obj); }
+function keyOptions(obj, labelFn) {
+  return keysOf(obj).map(k => ({ value: k, label: labelFn ? labelFn(k, obj[k]) : k }));
+}
+function makeChips(parent, id, label, keys, opts) {
+  opts = opts || {};
+  parent = wrapField(parent, opts);
+  parent.appendChild(fieldLabel(label, opts.hint || "可複選"));
+  if (opts.selectAll) {
+    const bar = el("div", "chips");
+    const allBtn = el("button", "chip", "全選（" + keys.length + " 項）");
+    allBtn.type = "button";
+    allBtn.addEventListener("click", () => {
+      chipState[id] = new Set(keys);
+      box.querySelectorAll(".chip").forEach(c => c.classList.add("on"));
+    });
+    const clearBtn = el("button", "chip", "清除全部");
+    clearBtn.type = "button";
+    clearBtn.addEventListener("click", () => {
+      chipState[id] = new Set();
+      box.querySelectorAll(".chip").forEach(c => c.classList.remove("on"));
+    });
+    bar.appendChild(allBtn); bar.appendChild(clearBtn);
+    parent.appendChild(bar);
+  }
+  const box = el("div", "chips");
+  box.id = id;
+  chipState[id] = new Set(opts.defaultOn || []);
+  for (const k of keys) {
+    const c = el("button", "chip" + (chipState[id].has(k) ? " on" : ""), k);
+    c.type = "button";
+    c.dataset.key = k;
+    c.addEventListener("click", () => {
+      if (chipState[id].has(k)) { chipState[id].delete(k); c.classList.remove("on"); }
+      else { chipState[id].add(k); c.classList.add("on"); }
+    });
+    box.appendChild(c);
+  }
+  parent.appendChild(box);
+  return box;
+}
+function makeText(parent, id, label, opts) {
+  opts = opts || {};
+  parent = wrapField(parent, opts);
+  parent.appendChild(fieldLabel(label, opts.hint));
+  const input = el(opts.textarea ? "textarea" : "input");
+  if (!opts.textarea) input.type = "text";
+  input.id = id;
+  if (opts.placeholder) input.placeholder = opts.placeholder;
+  parent.appendChild(input);
+  return input;
+}
+function makeSection(parent, title, open, tabs) {
+  const d = el("details", "sec");
+  d.dataset.tabs = tabs || "all";
+  if (open) d.open = true;
+  const s = el("summary");
+  s.appendChild(el("span", null, title));
+  s.appendChild(el("span", "chev", "▾"));
+  d.appendChild(s);
+  const body = el("div", "body");
+  d.appendChild(body);
+  parent.appendChild(d);
+  return body;
+}
+
+
+/* ===== 新增 20 個選項（文生圖／文生影／分鏡分開顯示） ===== */
+const EXTRA_FIELDS = [
+  { key: "expression", label: "表情", tabs: "all", options: { "自信微笑": "confident warm smile", "專注認真": "focused serious expression", "驚喜興奮": "surprised excited expression", "溫柔親切": "gentle friendly expression", "沉思": "thoughtful contemplative expression", "開懷大笑": "joyful laughter" } },
+  { key: "pose", label: "姿勢", tabs: "all", options: { "站立挺拔": "standing tall with confident posture", "坐姿優雅": "sitting elegantly", "行走中": "mid-stride walking pose", "手持產品": "holding the product toward camera", "雙手抱胸": "arms crossed confidently", "回眸": "looking back over the shoulder" } },
+  { key: "time_of_day", label: "時間段", tabs: "all", options: { "清晨": "early morning light", "正午": "bright midday", "黃金時刻": "golden hour", "黃昏": "dusk twilight", "夜晚": "night time", "深夜": "late night mood" } },
+  { key: "weather", label: "天氣", tabs: "all", options: { "晴天": "clear sunny weather", "多雲": "soft cloudy sky", "雨天": "gentle rain", "雪天": "falling snow", "霧氣": "misty fog", "暴風雨前": "dramatic pre-storm sky" } },
+  { key: "season", label: "季節", tabs: "all", options: { "春天": "spring season, fresh blossoms", "夏天": "summer season, lush green", "秋天": "autumn season, golden leaves", "冬天": "winter season, crisp cold air" } },
+  { key: "color_palette", label: "色彩基調", tabs: "all", options: { "深藍金": "deep blue and gold color palette", "黑金奢華": "black and gold luxury palette", "清新白綠": "fresh white and green palette", "暖橘夕陽": "warm orange sunset palette", "冷灰科技": "cool grey tech palette", "粉嫩柔和": "soft pastel pink palette" } },
+  { key: "aspect_ratio", label: "畫面比例（文生圖）", tabs: "t2i", options: { "9:16 直式": "vertical 9:16 aspect ratio", "3:4 直式": "vertical 3:4 aspect ratio", "1:1 方形": "square 1:1 aspect ratio", "16:9 橫式": "wide 16:9 aspect ratio", "4:5 直式": "vertical 4:5 aspect ratio" } },
+  { key: "quality", label: "畫質等級（文生圖）", tabs: "t2i", options: { "8K 超高清": "8K ultra high definition, extremely detailed", "4K 高清": "4K high definition, sharp details", "海報級精修": "poster-grade retouched quality", "雜誌封面級": "magazine cover quality" } },
+  { key: "composition", label: "構圖法則（文生圖）", tabs: "t2i", options: { "三分法": "rule of thirds composition", "置中對稱": "centered symmetrical composition", "對角線": "diagonal composition", "留白構圖": "negative space composition", "前景框景": "foreground framing composition" } },
+  { key: "depth_of_field", label: "景深（文生圖）", tabs: "t2i", options: { "淺景深散景": "shallow depth of field, creamy bokeh", "全景清晰": "deep focus, everything sharp", "主體清晰背景柔": "subject sharp, background softly blurred" } },
+  { key: "material", label: "材質質感（文生圖）", tabs: "t2i", options: { "絲綢光澤": "silky glossy material texture", "磨砂霧面": "matte frosted texture", "金屬拉絲": "brushed metal texture", "玻璃透亮": "crystal clear glass texture", "皮革紋理": "fine leather texture" } },
+  { key: "bg_blur", label: "背景處理（文生圖）", tabs: "t2i", options: { "背景全虛化": "fully blurred background", "純色背景": "clean solid color background", "漸層背景": "smooth gradient background", "場景完整呈現": "full detailed environment background" } },
+  { key: "video_ratio", label: "影片比例（文生影）", tabs: "t2v storyboard", options: { "9:16 直式短影音": "vertical 9:16 short video format", "16:9 橫式": "wide 16:9 video format", "1:1 方形": "square 1:1 video format", "21:9 電影寬銀幕": "cinematic 21:9 ultrawide format" } },
+  { key: "fps", label: "幀率（文生影）", tabs: "t2v storyboard", options: { "24fps 電影感": "24fps cinematic motion", "30fps 流暢": "30fps smooth motion", "60fps 超流暢": "60fps ultra smooth motion", "慢動作升格": "slow motion, high frame rate capture" } },
+  { key: "motion_speed", label: "動作速度（文生影）", tabs: "t2v storyboard", options: { "正常速度": "natural real-time motion speed", "慢動作": "slow motion movement", "快節奏": "fast-paced energetic movement", "先慢後快": "starts slow then accelerates" } },
+  { key: "transition", label: "轉場效果（文生影）", tabs: "t2v storyboard", options: { "無縫接軌一鏡到底": "seamless one-take continuous transition", "淡入淡出": "fade in and fade out transition", "光流轉場": "light flow transition", "甩鏡轉場": "whip pan transition", "匹配剪輯": "match cut transition" } },
+  { key: "music_style", label: "音樂風格（文生影）", tabs: "t2v storyboard", options: { "史詩管弦": "epic orchestral music", "電子科技": "electronic tech music", "輕柔鋼琴": "gentle piano music", "流行節奏": "upbeat pop rhythm music", "無音樂只留環境音": "no music, ambient sound only" } },
+  { key: "beat_seconds", label: "每鏡秒數（分鏡）", tabs: "storyboard", options: { "4": "4 seconds per shot", "6": "6 seconds per shot", "8": "8 seconds per shot", "10": "10 seconds per shot" } },
+  { key: "narrative", label: "敘事結構（分鏡）", tabs: "storyboard", options: { "起承轉合": "four-act narrative structure: setup, development, twist, resolution", "痛點到解方": "problem to solution narrative", "前後對比": "before and after contrast narrative", "懸念揭曉": "suspense and reveal narrative" } },
+  { key: "ending", label: "結尾方式（分鏡）", tabs: "storyboard", options: { "品牌金句定格": "ends with brand slogan freeze frame", "人物對鏡微笑": "ends with the subject smiling at camera", "產品特寫收尾": "ends with product close-up", "留懸念下集見": "ends on a cliffhanger" } },
+  { key: "viral_hook", label: "爆款開場鉤子（文生影）", tabs: "t2v storyboard", options: { "結果先行": "viral hook: open on the most striking result in the first second, then rewind to how it happened, instant curiosity", "懸念提問": "viral hook: open with an unresolved mystery question, viewer must keep watching for the answer", "強烈反差": "viral hook: dramatic before-after contrast in the first two seconds, pattern interrupt", "痛點直擊": "viral hook: open directly on the audience pain point, relatable struggle close-up", "數字衝擊": "viral hook: bold number or shocking fact appears on screen in the first second", "挑戰式開場": "viral hook: open mid-challenge with high energy motion, no slow intro" } },
+  { key: "viral_pace", label: "爆款節奏（文生影）", tabs: "t2v storyboard", options: { "前3秒強鉤子＋每3秒變化": "viral pacing: strong hook in first 3 seconds, a visual change or new information every 3 seconds, zero dead air", "高密度快剪感": "viral pacing: fast-cut energy, quick zooms and punch-ins, constant motion, beat-synced cuts", "情緒爬坡": "viral pacing: emotion escalates every beat toward a peak reveal at the end", "一鏡到底沉浸": "viral pacing: seamless one-take immersion with escalating surprises along the path" } },
+  { key: "viral_retention", label: "留存設計（文生影）", tabs: "t2v storyboard", options: { "懸念延遲揭曉": "retention design: tease the payoff early but delay the reveal until the final seconds", "開放式迴圈": "retention design: open loops that only close at the end, unfinished action keeps viewers watching", "留言互動引導": "retention design: end with a question that invites comments and debate", "轉發共鳴點": "retention design: a highly relatable shareable moment viewers want to send to friends" } },
+  { key: "viral_loop", label: "結尾循環（文生影）", tabs: "t2v storyboard", options: { "無縫循環回開頭": "seamless loop ending that flows back into the opening frame for endless replay", "金句定格收尾": "ends on a memorable quote freeze frame, screenshot-worthy final frame", "反轉結尾": "surprise twist ending in the last second that recontextualises the whole video", "產品英雄鏡頭": "ends with a heroic product shot, logo and slogan locked up cleanly" } }
+];
+let genType = "t2v";
+
+/* 中文提示詞組裝（選項用中文名稱，輸入內容原字帶入） */
+function buildChinesePrompt(a, L, type) {
+  const typeName = type === "t2i" ? "文生圖" : (type === "storyboard" ? "分鏡腳本" : "文生影");
+  const lines = ["【" + typeName + "中文提示詞】"];
+  lines.push("模式：" + (MODE_LABELS[a.mode] || a.mode) + "｜模型：" + modelLabel(a.model) + (type === "t2i" ? "" : "｜秒數：" + a.duration + " 秒"));
+  const subjectParts = [a.persona, a.gender !== "無" ? a.gender : "", a.age, a.skin, a.body, a.job_title, a.outfit, a.outfit_custom, a.subject, a.character].filter(Boolean);
+  lines.push("主體：" + (subjectParts.length ? subjectParts.join("、") : L.subject));
+  lines.push("動作：" + (a.action || L.action));
+  const sceneParts = [a.scenario, a.product_bg ? "背景：" + a.product_bg : "", a.scene].filter(Boolean);
+  if (sceneParts.length) lines.push("場景：" + sceneParts.join("、"));
+  const styleParts = [a.style || "電影寫實", a.realism, a.mood, a.lighting, a.photo_style, a.render, a.product_design].filter(Boolean);
+  lines.push("風格與光影：" + styleParts.join("、"));
+  const camParts = [a.drama_shot, a.shot, a.angle, type === "t2i" ? "" : a.move, a.camera && DATA.CAMERAS[a.camera] ? DATA.CAMERAS[a.camera].zh : a.lens].filter(Boolean);
+  if (camParts.length) lines.push("攝影：" + camParts.join("、"));
+  const extraParts = EXTRA_FIELDS.filter(f => a[f.key] && f.key !== "beat_seconds").map(f => f.label.replace(/（.*?）/, "") + "：" + a[f.key]);
+  if (extraParts.length) lines.push("進階選項：" + extraParts.join("、"));
+  if (a.brand_text) lines.push("品牌文字（原字呈現、拼字不改）：" + a.brand_text);
+  if (a.text_content) lines.push("文字內容（原字呈現、繁中不改字）：" + a.text_content);
+  if (a.font) lines.push("文字字型：" + a.font);
+  if (a.text_style) lines.push("文字設計風格：" + a.text_style);
+  if (type !== "t2i" && a.dialogue) lines.push("對白：" + a.dialogue);
+  if (type !== "t2i" && a.audio) lines.push("音訊：" + a.audio);
+  if (a.keep) lines.push("保持不變：" + a.keep);
+  const negParts = [a.negative_preset, a.negative].filter(Boolean);
+  if (negParts.length) lines.push("負面提示：" + negParts.join("、"));
+  lines.push("品牌錨定：夏蒂紗 XIADISHA，深藍絲絨與香檳金奢華保養美學，高級電影級美容質感，逼真寫實、無 AI 感。好處只寫保濕、滋潤、水潤、柔亮光采、調理肌膚，不提價格、不用醫療效能詞。");
+  return lines.join("\n");
+}
+
+function buildGenerator() {
+  if (generatorBuilt) return;
+  generatorBuilt = true;
+  const root = $("panel-gen");
+
+  /* ---- 三大功能分開點選：文生圖／文生影／分鏡腳本 ---- */
+  const typeCard = el("section", "card");
+  typeCard.appendChild(fieldLabel("功能選擇", "三種功能分開，選項不混在一起"));
+  const typeRow = el("div", "tabs");
+  const typeBtns = {};
+  [["t2i", "文生圖"], ["t2v", "文生影"], ["storyboard", "分鏡腳本"]].forEach(([t, label]) => {
+    const b = el("button", t === "t2v" ? "active" : null, label);
+    b.type = "button"; b.id = "type-" + t;
+    b.addEventListener("click", () => setGenType(t));
+    typeBtns[t] = b;
+    typeRow.appendChild(b);
+  });
+  typeCard.appendChild(typeRow);
+  root.appendChild(typeCard);
+
+  /* ---- 基本設定 ---- */
+  let sec = makeSection(root, "基本設定", true);
+  const modeSel = makeSelect(sec, "f-mode", "模式", DATA.MODES.map(m => ({ value: m, label: MODE_LABELS[m] || m })),
+    { none: false, value: "t2v", hint: "必選" });
+  const modelSel = makeSelect(sec, "f-model", "模型",
+    ["muse-video"].concat(DATA.MODELS).map(m => ({ value: m, label: MODEL_LABELS[m] || m })),
+    { none: false, value: "veo31", hint: "必選，含 Muse 模型" });
+  const durSel = makeSelect(sec, "f-duration", "秒數",
+    [4,5,6,8,10,15,20,30].map(s => ({ value: String(s), label: s + " 秒" })),
+    { none: false, value: "8", hint: "必選", tabs: "t2v storyboard" });
+  function setGenType(type) {
+    genType = type;
+    const isImg = type === "t2i";
+    Object.keys(typeBtns).forEach(t => typeBtns[t].classList.toggle("active", t === type));
+    modeSel.innerHTML = "";
+    const modes = isImg ? ["t2i"] : DATA.MODES;
+    for (const m of modes) {
+      const o = el("option", null, MODE_LABELS[m] || m);
+      o.value = m;
+      modeSel.appendChild(o);
+    }
+    modeSel.value = isImg ? "t2i" : "t2v";
+    modelSel.innerHTML = "";
+    const models = isImg
+      ? keyOptions(DATA.IMAGE_MODELS, (k, v) => v.zh)
+      : ["muse-video"].concat(DATA.MODELS).map(m => ({ value: m, label: MODEL_LABELS[m] || m }));
+    for (const opt of models) {
+      const o = el("option", null, opt.label);
+      o.value = opt.value;
+      modelSel.appendChild(o);
+    }
+    modelSel.value = isImg ? "muse-image" : "veo31";
+    document.querySelectorAll("#panel-gen [data-tabs]").forEach(n => {
+      const tabs = n.dataset.tabs;
+      n.style.display = (tabs === "all" || tabs.split(" ").includes(type)) ? "" : "none";
+    });
+  }
+  makeChips(sec, "f-style", "風格（" + keysOf(DATA.STYLES).length + " 種，含 12 種全球設計風格）",
+    keysOf(DATA.STYLES), { hint: "可複選混搭；不選預設電影寫實" });
+  makeChips(sec, "f-realism", "寫實等級（" + keysOf(DATA.REALISM_LEVELS).length + " 種）",
+    keysOf(DATA.REALISM_LEVELS), { hint: "可複選；預設極致寫實", defaultOn: ["極致寫實"] });
+
+  /* ---- 人物設定 ---- */
+  sec = makeSection(root, "人物設定");
+  makeSelect(sec, "f-persona", "人設（" + keysOf(DATA.PERSONAS).length + " 種）", keyOptions(DATA.PERSONAS));
+  const g1 = el("div", "grid2"); sec.appendChild(g1);
+  const g1a = el("div"); g1.appendChild(g1a);
+  const g1b = el("div"); g1.appendChild(g1b);
+  makeSelect(g1a, "f-gender", "性別",
+    [{ value: "男", label: "男" }, { value: "女", label: "女" }, { value: "無", label: "無（不寫性別詞）" }],
+    { none: false, value: "無" });
+  makeSelect(g1b, "f-age", "歲數（" + keysOf(DATA.AGE_GROUPS).length + " 種）", keyOptions(DATA.AGE_GROUPS));
+  const g2 = el("div", "grid2"); sec.appendChild(g2);
+  const g2a = el("div"); g2.appendChild(g2a);
+  const g2b = el("div"); g2.appendChild(g2b);
+  makeSelect(g2a, "f-skin", "膚質（" + keysOf(DATA.SKIN_TYPES).length + " 種）", keyOptions(DATA.SKIN_TYPES));
+  makeSelect(g2b, "f-body", "身材（" + keysOf(DATA.BODY_TYPES).length + " 種）", keyOptions(DATA.BODY_TYPES));
+  makeSelect(sec, "f-job", "全球產業職稱（" + keysOf(DATA.JOB_TITLES).length + " 種）", keyOptions(DATA.JOB_TITLES));
+  makeChips(sec, "f-outfit", "服裝風格（" + keysOf(DATA.OUTFITS).length + " 種，含泳裝 12 種）", keysOf(DATA.OUTFITS));
+  makeText(sec, "f-outfit-custom", "自訂服裝", { hint: "自由輸入，打什麼穿什麼，原字寫入", placeholder: "例：深紫色絲絨西裝配金色領結" });
+
+  /* ---- 場景與情緒 ---- */
+  sec = makeSection(root, "場景與情緒");
+  makeSelect(sec, "f-scenario", "產業情境（" + keysOf(DATA.SCENARIOS).length + " 種）", keyOptions(DATA.SCENARIOS));
+  makeChips(sec, "f-mood", "情緒基調（" + keysOf(DATA.MOODS).length + " 種）", keysOf(DATA.MOODS));
+  makeSelect(sec, "f-product-bg", "產品背景（" + keysOf(DATA.PRODUCT_BACKGROUNDS).length + " 種）", keyOptions(DATA.PRODUCT_BACKGROUNDS));
+  makeChips(sec, "f-product-design", "產品平面設計（" + keysOf(DATA.PRODUCT_DESIGNS).length + " 種，每種含 3 個構想）", keysOf(DATA.PRODUCT_DESIGNS));
+
+  /* ---- 攝影設定 ---- */
+  sec = makeSection(root, "攝影設定");
+  makeSelect(sec, "f-drama", "戲劇鏡頭（" + keysOf(DATA.SHOTS).length + " 種）", keyOptions(DATA.SHOTS));
+  const g3 = el("div", "grid2"); sec.appendChild(g3);
+  const g3a = el("div"); g3.appendChild(g3a);
+  const g3b = el("div"); g3.appendChild(g3b);
+  makeSelect(g3a, "f-shot", "鏡位（" + keysOf(DATA.SHOT_SIZES).length + " 種）",
+    keyOptions(DATA.SHOT_SIZES, (k, v) => k + "（" + v.en + "）"));
+  makeSelect(g3b, "f-angle", "角度", [
+    { value: "eye-level", label: "平視 eye-level" },
+    { value: "low-angle", label: "低角度 low-angle" },
+    { value: "high-angle", label: "高角度 high-angle" },
+    { value: "bird's-eye view", label: "鳥瞰 bird's-eye" },
+    { value: "dutch angle", label: "荷蘭式傾斜 dutch" },
+    { value: "over-the-shoulder", label: "過肩 over-the-shoulder" }
+  ]);
+  makeSelect(sec, "f-move", "運鏡效果（" + keysOf(DATA.CAMERA_MOVES).length + " 種，一鏡一運鏡）", keyOptions(DATA.CAMERA_MOVES), { tabs: "t2v storyboard" });
+  makeSelect(sec, "f-camera", "相機＋鏡頭（" + keysOf(DATA.CAMERAS).length + " 組）",
+    keyOptions(DATA.CAMERAS, (k, v) => v.zh));
+  makeText(sec, "f-lens", "鏡頭（自訂）", { hint: "沒選相機時使用；例：35mm, f/4", placeholder: "35mm, f/4" });
+  makeChips(sec, "f-lighting", "專業佈光（" + keysOf(DATA.LIGHTINGS).length + " 種）", keysOf(DATA.LIGHTINGS));
+  const g4 = el("div", "grid2"); sec.appendChild(g4);
+  const g4a = el("div"); g4.appendChild(g4a);
+  const g4b = el("div"); g4.appendChild(g4b);
+  makeSelect(g4a, "f-photo-style", "攝影師風格（" + keysOf(DATA.PHOTOGRAPHER_STYLES).length + " 種）", keyOptions(DATA.PHOTOGRAPHER_STYLES));
+  makeSelect(g4b, "f-render", "渲染引擎（" + keysOf(DATA.RENDER_ENGINES).length + " 種）", keyOptions(DATA.RENDER_ENGINES));
+
+  /* ---- 文字與品牌 ---- */
+  sec = makeSection(root, "文字與品牌");
+  makeText(sec, "f-brand-text", "品牌文字", { hint: "品牌名／標語／產品名，原字寫入、拼字不改", placeholder: "例：XIADISHA 夏蒂紗" });
+  makeText(sec, "f-text-content", "文字內容", { textarea: true, hint: "畫面要出現的標題／金句／文案，原字呈現、繁中不改字", placeholder: "例：學 AI，不怕晚。怕的是，你永遠說明天。" });
+  makeSelect(sec, "f-font", "文字字型（" + keysOf(DATA.TEXT_FONTS).length + " 種：繁中 12＋英文 12）", keyOptions(DATA.TEXT_FONTS));
+  makeChips(sec, "f-text-style", "全球文字設計風格（" + keysOf(DATA.TEXT_STYLES).length + " 種）", keysOf(DATA.TEXT_STYLES));
+
+  /* ---- 內容輸入 ---- */
+  sec = makeSection(root, "內容輸入（主體／動作／場景）");
+  makeText(sec, "f-purpose", "戲劇目的", { tabs: "t2v storyboard", hint: "這一鏡要讓觀眾感覺到什麼", placeholder: "例：懸念、心疼、爽" });
+  makeText(sec, "f-subject", "主體", { hint: "英文為佳；留空依性別自動帶入", placeholder: "例：a confident businesswoman" });
+  makeText(sec, "f-character", "角色描述", { textarea: true, hint: "外貌錨點；選了人設可留空自動帶入", placeholder: "例：40s, sleek black hair, tailored dark suit" });
+  makeText(sec, "f-action", "動作", { textarea: true, hint: "一個主要動作，動詞＋路徑＋起終點", placeholder: "例：walks slowly toward the camera and smiles" });
+  makeText(sec, "f-scene", "場景", { textarea: true, hint: "地點、時間、天氣、前後景層次；選了產業情境可留空", placeholder: "例：a premium beauty salon at golden hour" });
+  makeText(sec, "f-dialogue", "對白", { textarea: true, tabs: "t2v storyboard", hint: "引號＋指認說話者；無對白留空", placeholder: "例：Lin (urgent): \"我們出發！\"" });
+  makeText(sec, "f-audio", "音訊", { tabs: "t2v storyboard", hint: "SFX／環境音／音樂", placeholder: "例：SFX: soft footsteps. Music: gentle piano." });
+  makeText(sec, "f-keep", "保持不變", { hint: "產品／角色特寫必備", placeholder: "例：the product label and bottle shape" });
+
+  /* ---- 負面提示 ---- */
+  sec = makeSection(root, "負面提示");
+  makeChips(sec, "f-negative-preset", "負面提示預設（" + keysOf(DATA.NEGATIVE_PROMPTS).length + " 種）", keysOf(DATA.NEGATIVE_PROMPTS), { selectAll: true });
+  makeText(sec, "f-negative", "自訂負面提示", { hint: "英文，逗號分隔", placeholder: "例：watermark, logo distortion" });
+
+  /* ---- 進階選項（新增 20 項，依功能分開顯示） ---- */
+  sec = makeSection(root, "進階選項（新增 20 項＋文生影爆款優化）", true);
+  EXTRA_FIELDS.forEach(f => {
+    makeSelect(sec, "f-x-" + f.key, f.label,
+      Object.keys(f.options).map(k => ({ value: k, label: k })),
+      { tabs: f.tabs, value: f.key === "beat_seconds" ? "8" : (f.key === "viral_hook" ? "結果先行" : f.key === "viral_pace" ? "前3秒強鉤子＋每3秒變化" : f.key === "viral_retention" ? "懸念延遲揭曉" : f.key === "viral_loop" ? "無縫循環回開頭" : undefined), none: f.key !== "beat_seconds" });
+  });
+
+  /* ---- 分鏡腳本（只在分鏡腳本功能出現） ---- */
+  sec = makeSection(root, "分鏡腳本", true, "storyboard");
+  makeText(sec, "f-beats", "每鏡動作（每行一鏡）", {
+    textarea: true,
+    hint: "4–24 行，每行寫該鏡的一個動作；人物／場景／風格錨點全片一致",
+    placeholder: "推開店門走進來\n對鏡頭微笑點頭\n拿起產品展示\n轉身走向窗邊"
+  });
+
+  /* ---- 產出區 ---- */
+  const outCard = el("section", "card hidden");
+  outCard.id = "output-card";
+  outCard.appendChild(el("h2", null, "產出提示詞"));
+  const meta = el("div", "out-meta"); meta.id = "out-meta"; outCard.appendChild(meta);
+  const single = el("div"); single.id = "out-single"; outCard.appendChild(single);
+  single.appendChild(fieldLabel("中文提示詞", "可直接複製使用"));
+  const outZh = el("textarea", "out"); outZh.id = "out-text-zh"; outZh.readOnly = true; single.appendChild(outZh);
+  const copyZhBtn = el("button", "btn", "一鍵複製中文提示詞");
+  copyZhBtn.type = "button";
+  copyZhBtn.style.marginTop = "12px";
+  copyZhBtn.addEventListener("click", () => copyText(outZh.value));
+  single.appendChild(copyZhBtn);
+  single.appendChild(fieldLabel("英文提示詞", "English prompt"));
+  const outTa = el("textarea", "out"); outTa.id = "out-text"; outTa.readOnly = true; single.appendChild(outTa);
+  const copyBtn = el("button", "btn ghost", "一鍵複製英文提示詞");
+  copyBtn.type = "button";
+  copyBtn.style.marginTop = "12px";
+  copyBtn.addEventListener("click", () => copyText(outTa.value));
+  single.appendChild(copyBtn);
+  const shotsBox = el("div"); shotsBox.id = "out-shots"; outCard.appendChild(shotsBox);
+  const expBtn = el("button", "btn ghost", "顯示九層拆解");
+  expBtn.type = "button";
+  expBtn.style.marginTop = "12px";
+  const expPre = el("pre", "explain hidden"); expPre.id = "out-explain";
+  expBtn.addEventListener("click", () => {
+    const show = expPre.classList.toggle("hidden") === false;
+    expBtn.textContent = show ? "隱藏九層拆解" : "顯示九層拆解";
+  });
+  outCard.appendChild(expBtn);
+  outCard.appendChild(expPre);
+  root.appendChild(outCard);
+
+  $("btn-generate").addEventListener("click", generate);
+  setGenType("t2v");
+}
+
+function selVal(id) { const e = $(id); return e ? e.value : ""; }
+function txtVal(id) { const e = $(id); return e ? e.value.trim() : ""; }
+function chipVal(id) { return chipState[id] ? Array.from(chipState[id]).join(",") : ""; }
+
+function collectInputs() {
+  const shotKey = selVal("f-shot");
+  const inputs = {
+    mode: selVal("f-mode") || "t2v",
+    model: selVal("f-model") || "veo31",
+    duration: selVal("f-duration") || "8",
+    style: chipVal("f-style"),
+    realism: chipVal("f-realism") || "極致寫實",
+    persona: selVal("f-persona"),
+    gender: selVal("f-gender") || "無",
+    age: selVal("f-age"),
+    skin: selVal("f-skin"),
+    body: selVal("f-body"),
+    job_title: selVal("f-job"),
+    outfit: chipVal("f-outfit"),
+    outfit_custom: txtVal("f-outfit-custom"),
+    scenario: selVal("f-scenario"),
+    mood: chipVal("f-mood"),
+    product_bg: selVal("f-product-bg"),
+    product_design: chipVal("f-product-design"),
+    drama_shot: selVal("f-drama"),
+    shot: shotKey && DATA.SHOT_SIZES[shotKey] ? DATA.SHOT_SIZES[shotKey].en : "",
+    angle: selVal("f-angle"),
+    move: selVal("f-move"),
+    camera: selVal("f-camera"),
+    lens: txtVal("f-lens"),
+    lighting: chipVal("f-lighting"),
+    photo_style: selVal("f-photo-style"),
+    render: selVal("f-render"),
+    brand_text: txtVal("f-brand-text"),
+    text_content: txtVal("f-text-content"),
+    font: selVal("f-font"),
+    text_style: chipVal("f-text-style"),
+    story_purpose: txtVal("f-purpose"),
+    subject: txtVal("f-subject"),
+    character: txtVal("f-character"),
+    action: txtVal("f-action"),
+    scene: txtVal("f-scene"),
+    dialogue: txtVal("f-dialogue"),
+    audio: txtVal("f-audio"),
+    keep: txtVal("f-keep"),
+    negative_preset: chipVal("f-negative-preset"),
+    negative: txtVal("f-negative"),
+    ...Object.fromEntries(EXTRA_FIELDS.map(f => [f.key, selVal("f-x-" + f.key)]))
+  };
+  /* 隱藏中的其他功能選項不帶入產出，避免文生圖混入文生影／分鏡選項 */
+  EXTRA_FIELDS.forEach(f => {
+    if (f.tabs !== "all" && !f.tabs.split(" ").includes(genType)) inputs[f.key] = "";
+  });
+  if (genType === "t2i") { inputs.move = ""; inputs.dialogue = ""; inputs.audio = ""; inputs.story_purpose = ""; }
+  return inputs;
+}
+
+function modelLabel(model) {
+  if (MODEL_LABELS[model]) return MODEL_LABELS[model];
+  if (DATA.IMAGE_MODELS[model]) return DATA.IMAGE_MODELS[model].zh;
+  return model;
+}
+
+function generate() {
+  const a = collectInputs();
+  const outCard = $("output-card");
+  const meta = $("out-meta");
+  const single = $("out-single");
+  const shotsBox = $("out-shots");
+  const expPre = $("out-explain");
+  outCard.classList.remove("hidden");
+  shotsBox.innerHTML = "";
+
+  const storyboardOn = genType === "storyboard";
+  if (storyboardOn) {
+    const beats = txtVal("f-beats").split("\n").map(s => s.trim()).filter(Boolean);
+    if (beats.length < 4 || beats.length > 24) {
+      meta.textContent = "分鏡腳本需要 4–24 鏡，目前 " + beats.length + " 鏡，請調整每鏡動作行數。";
+      single.classList.add("hidden");
+      expPre.textContent = "";
+      outCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    single.classList.add("hidden");
+    const beatSec = parseInt(a.beat_seconds || "8", 10) || 8;
+    meta.textContent = "分鏡腳本：共 " + beats.length + " 鏡｜模型：" + modelLabel(a.model) +
+      "｜模式：" + (MODE_LABELS[a.mode] || a.mode) + "｜每鏡 " + beatSec + " 秒，共 " + beats.length * beatSec + " 秒";
+    beats.forEach((beat, i) => {
+      const a2 = Object.assign({}, a, { action: beat, duration: String(beatSec) });
+      const L = buildLayers(a2);
+      const role = i === 0 ? "HOOK shot: strongest visual in the first second, instant curiosity, no slow intro"
+        : i === beats.length - 1 ? "PAYOFF shot: reveal the payoff, memorable final frame that loops seamlessly back to shot 1"
+        : "RETENTION shot: new information or visual change, open loop not yet closed, keep viewers watching";
+      const prevBeat = i > 0 ? beats[i - 1] : "";
+      const nextBeat = i < beats.length - 1 ? beats[i + 1] : "";
+      const seamless = "Seamless continuity: " + role + ". Same character, face, outfit, hairstyle, lighting, color grade and scene geography as every other shot, 100% consistent, no character drift. "
+        + (prevBeat ? "First frame must exactly match the last frame of the previous shot (" + prevBeat + "), same camera position, subject size and motion direction, invisible match cut, no jump, no reset. " : "Opening frame designed to match the final frame for a perfect loop. ")
+        + (nextBeat ? "End mid-motion flowing directly into the next shot (" + nextBeat + "), motion direction and speed carried over, seamless one-take feeling." : "Final frame matches the opening frame composition for seamless replay loop.");
+      const prompt = adapt(a.model, L) + "\n" + seamless;
+      const roleZh = i === 0 ? "鉤子鏡：第一秒最強畫面、立刻勾住好奇心、不慢熱開場"
+        : i === beats.length - 1 ? "揭曉鏡：揭曉答案、記憶點定格、無縫循環回第一鏡"
+        : "留存鏡：給新資訊或畫面變化、懸念未解、讓觀眾繼續看";
+      const seamlessZh = "無縫接軌：" + roleZh + "。人物臉孔、服裝、髮型、光線、色調、場景位置與其他每一鏡 100% 一致、不漂移。"
+        + (prevBeat ? "第一幀必須與上一鏡（" + prevBeat + "）最後一幀完全相同，機位、人物大小、運動方向一致，隱形匹配剪輯、不跳接、不重置。" : "開場構圖與最後一幀對應，完美循環。")
+        + (nextBeat ? "結尾在動作中直接流入下一鏡（" + nextBeat + "），運動方向與速度延續，一鏡到底無縫感。" : "最後一幀與開場構圖一致，無縫重播循環。");
+      const promptZh = buildChinesePrompt(a2, L, "storyboard") + "\n" + seamlessZh;
+      const t0 = i * beatSec, t1 = (i + 1) * beatSec;
+      const tc = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+      const card = el("div", "shotcard");
+      card.appendChild(el("h3", null, "SHOT " + (i + 1) + "　" + tc(t0) + "–" + tc(t1) + "　動作：" + beat));
+      card.appendChild(fieldLabel("中文提示詞"));
+      const taZh = el("textarea", "out");
+      taZh.readOnly = true;
+      taZh.value = promptZh;
+      card.appendChild(taZh);
+      const btnZh = el("button", "btn small", "複製這一鏡中文");
+      btnZh.type = "button";
+      btnZh.style.marginTop = "10px";
+      btnZh.addEventListener("click", () => copyText(taZh.value));
+      card.appendChild(btnZh);
+      card.appendChild(fieldLabel("英文提示詞"));
+      const ta = el("textarea", "out");
+      ta.readOnly = true;
+      ta.value = prompt;
+      card.appendChild(ta);
+      const btn = el("button", "btn small ghost", "複製這一鏡英文");
+      btn.type = "button";
+      btn.style.marginTop = "10px";
+      btn.addEventListener("click", () => copyText(ta.value));
+      card.appendChild(btn);
+      shotsBox.appendChild(card);
+      if (i === 0) expPre.textContent = explain(L);
+    });
+  } else {
+    single.classList.remove("hidden");
+    const L = buildLayers(a);
+    let prompt = adapt(a.model, L);
+    const isImage = !!DATA.IMAGE_MODELS[a.model];
+    if (!isImage && a.duration) prompt += "\nDuration: " + a.duration + " seconds.";
+    $("out-text").value = prompt;
+    $("out-text-zh").value = buildChinesePrompt(a, L, genType);
+    meta.textContent = "模式：" + (MODE_LABELS[a.mode] || a.mode) + "｜模型：" + modelLabel(a.model) +
+      (isImage ? "｜文生圖（靜態圖）" : "｜秒數：" + a.duration + " 秒") +
+      "｜風格：" + (a.style || "電影寫實") +
+      (a.camera ? "｜相機：" + DATA.CAMERAS[a.camera].zh : "") +
+      (a.persona ? "｜人設：" + a.persona : "");
+    expPre.textContent = explain(L);
+  }
+  outCard.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+let toastTimer = null;
+function toast(text) {
+  const t = $("toast");
+  t.textContent = text;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("已複製到剪貼簿");
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast("已複製到剪貼簿"); }
+    catch (e2) { toast("複製失敗，請長按文字手動複製"); }
+    document.body.removeChild(ta);
+  }
+}
+
+
+/* ================================================================
+   會員系統（Supabase Auth＋profiles 開通狀態）
+   規則：未登入只看登入畫面；未開通只看等待畫面；
+   第一個註冊者自動成為擁有人；只有擁有人可開通／停用會員。
+   ================================================================ */
+let sb = null;
+let currentUser = null;
+let currentProfile = null;
+let authMode = "login"; // login | register
+let recoveryMode = false;
+
+const VIEWS = ["view-loading","view-setup","view-error","view-auth","view-recovery","view-pending","view-app"];
+function showView(id) {
+  for (const v of VIEWS) $(v).classList.toggle("hidden", v !== id);
+  $("stickybar").classList.toggle("hidden", !(id === "view-app" && !$("panel-gen").classList.contains("hidden")));
+}
+function setMsg(id, text, kind) {
+  const m = $(id);
+  m.textContent = text || "";
+  m.className = "msg" + (text ? " " + (kind || "err") : "");
+}
+function friendlyError(err) {
+  const m = (err && err.message) ? err.message : String(err || "");
+  if (/invalid login credentials/i.test(m)) return "Email 或密碼不正確，請再確認一次。";
+  if (/already registered|already exists/i.test(m)) return "這個 Email 已經註冊過了，請直接登入，或用忘記密碼重設。";
+  if (/password should be at least|weak password/i.test(m)) return "密碼太短，請至少輸入 6 個字元。";
+  if (/email not confirmed/i.test(m)) return "Email 尚未確認，請先到信箱點確認信，再回來登入。";
+  if (/rate limit|too many/i.test(m)) return "操作太頻繁，請等一分鐘後再試。";
+  if (/invalid email/i.test(m)) return "Email 格式不正確，請檢查後再試。";
+  if (/failed to fetch|network/i.test(m)) return "網路連線失敗，請檢查網路後再試。";
+  return "發生錯誤：" + m;
+}
+
+async function fetchProfile(userId) {
+  let { data, error } = await sb.from("profiles")
+    .select("id,email,name,approved,is_owner,is_editor,created_at")
+    .eq("id", userId)
+    .maybeSingle();
+  if (error && /name|is_editor/.test(error.message || "")) {
+    ({ data, error } = await sb.from("profiles")
+      .select("id,email,approved,is_owner,created_at")
+      .eq("id", userId)
+      .maybeSingle());
+  }
+  if (error) throw error;
+  return data;
+}
+
+async function route(session) {
+  if (recoveryMode) { showView("view-recovery"); return; }
+  if (!session || !session.user) {
+    currentUser = null; currentProfile = null;
+    showView("view-auth");
+    return;
+  }
+  currentUser = session.user;
+  showView("view-loading");
+  let profile = null;
+  try {
+    profile = await fetchProfile(currentUser.id);
+    if (!profile) {
+      /* 剛註冊時 trigger 可能稍晚建立 profile，等一下再查一次 */
+      await new Promise(r => setTimeout(r, 900));
+      profile = await fetchProfile(currentUser.id);
+    }
+  } catch (e) {
+    $("error-text").textContent = "讀取會員資料失敗：" + friendlyError(e) + " 請重新整理頁面再試。";
+    showView("view-error");
+    return;
+  }
+  currentProfile = profile;
+  if (!profile || !profile.approved) {
+    $("pending-email").textContent = (profile && profile.name ? profile.name + "（" + currentUser.email + "）" : currentUser.email || "");
+    setMsg("pending-msg", profile ? "" : "會員資料建立中，請稍候再按「檢查開通狀態」。", "ok");
+    showView("view-pending");
+    return;
+  }
+  /* 已開通：進入生成器 */
+  buildGenerator();
+  $("who-email").textContent = profile.name ? profile.name + "（" + currentUser.email + "）" : (currentUser.email || "");
+  $("who-badge").innerHTML = profile.is_owner ? '<span class="badge owner">擁有人</span>' : (profile.is_editor ? '<span class="badge owner">小編</span>' : '<span class="badge ok">已開通</span>');
+  $("nav-admin").classList.toggle("hidden", !(profile.is_owner || profile.is_editor));
+  showPanel("gen");
+  showView("view-app");
+}
+
+function showPanel(which) {
+  $("panel-gen").classList.toggle("hidden", which !== "gen");
+  $("panel-admin").classList.toggle("hidden", which !== "admin");
+  $("nav-gen").classList.toggle("active", which === "gen");
+  $("nav-admin").classList.toggle("active", which === "admin");
+  $("stickybar").classList.toggle("hidden", which !== "gen");
+  if (which === "admin") loadMembers();
+}
+
+async function loadMembers() {
+  const list = $("member-list");
+  setMsg("admin-msg", "載入會員名單中…", "ok");
+  let { data, error } = await sb.from("profiles")
+    .select("id,email,name,approved,is_owner,is_editor,paid_plan,paid_until,created_at")
+    .order("created_at", { ascending: true });
+  if (error && /name|is_editor|paid/.test(error.message || "")) {
+    ({ data, error } = await sb.from("profiles")
+      .select("id,email,approved,is_owner,created_at")
+      .order("created_at", { ascending: true }));
+  }
+  if (error) { setMsg("admin-msg", "讀取名單失敗：" + friendlyError(error)); return; }
+  const soon = (data || []).filter(m => m.paid_until && new Date(m.paid_until) >= new Date() && (new Date(m.paid_until) - new Date()) <= 7 * 864e5);
+  const expiredList = (data || []).filter(m => m.paid_until && new Date(m.paid_until) < new Date());
+  if (soon.length || expiredList.length) {
+    const parts = [];
+    if (soon.length) parts.push("⏰ 即將到期（7 天內）" + soon.length + " 位：" + soon.map(m => (m.name || m.email) + "（" + new Date(m.paid_until).toLocaleDateString("zh-TW") + "）").join("、"));
+    if (expiredList.length) parts.push("⚠️ 已到期 " + expiredList.length + " 位：" + expiredList.map(m => m.name || m.email).join("、"));
+    setMsg("admin-msg", parts.join("　"), "ok");
+  } else setMsg("admin-msg", "");
+  list.innerHTML = "";
+  if (!data || !data.length) {
+    list.appendChild(el("p", null, "目前還沒有會員。"));
+    return;
+  }
+  data.sort((a, b) => ((a.approved ? 1 : 0) - (b.approved ? 1 : 0)) || (new Date(b.created_at || 0) - new Date(a.created_at || 0)));
+  let lastGroup = "";
+  for (const m of data) {
+    const group = m.approved ? "已註冊會員" : "新註冊待開通";
+    if (group !== lastGroup) { lastGroup = group; list.appendChild(el("p", "meta", group)); }
+    const row = el("div", "member");
+    const info = el("div", "info");
+    const nameLine = el("div", "email", m.name ? m.name : "（未填姓名）");
+    if (m.is_owner) nameLine.innerHTML += '<span class="badge owner">擁有人</span>';
+    else if (m.is_editor) nameLine.innerHTML += '<span class="badge owner">小編</span>';
+    else if (m.approved) nameLine.innerHTML += '<span class="badge ok">已開通</span>';
+    else nameLine.innerHTML += '<span class="badge wait">待開通</span>';
+    if (m.paid_plan === "monthly") nameLine.innerHTML += '<span class="badge ok">月付</span>';
+    else if (m.paid_plan === "yearly") nameLine.innerHTML += '<span class="badge ok">年付</span>';
+    info.appendChild(nameLine);
+    info.appendChild(el("div", "meta", m.email));
+    const when = m.created_at ? new Date(m.created_at).toLocaleString("zh-TW", { hour12: false }) : "";
+    info.appendChild(el("div", "meta", "註冊時間：" + when));
+    if (m.paid_plan) {
+      const until = m.paid_until ? new Date(m.paid_until).toLocaleDateString("zh-TW") : "";
+      const expired = m.paid_until && new Date(m.paid_until) < new Date();
+      const daysLeft = m.paid_until ? Math.ceil((new Date(m.paid_until) - new Date()) / 864e5) : null;
+      info.appendChild(el("div", "meta", (m.paid_plan === "yearly" ? "年付" : "月付") + "付費，到期日：" + until + (expired ? "（已到期）" : daysLeft !== null && daysLeft <= 7 ? "（剩 " + daysLeft + " 天，即將到期）" : "")));
+    }
+    row.appendChild(info);
+    if (!m.is_owner && !(m.is_editor && !(currentProfile && currentProfile.is_owner))) {
+      const btn = el("button", "btn small" + (m.approved ? " danger" : ""), m.approved ? "停用" : "開通");
+      btn.type = "button";
+      btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        btn.textContent = "處理中…";
+        const { error: upErr } = await sb.from("profiles")
+          .update({ approved: !m.approved })
+          .eq("id", m.id);
+        if (upErr) {
+          setMsg("admin-msg", "更新失敗：" + friendlyError(upErr));
+          btn.disabled = false;
+          btn.textContent = m.approved ? "停用" : "開通";
+          return;
+        }
+        toast((m.approved ? "已停用 " : "已開通 ") + (m.name || m.email));
+        loadMembers();
+      });
+      row.appendChild(btn);
+      const paySel = el("select", "paysel");
+      [["", "未付費"], ["monthly", "月付"], ["yearly", "年付"]].forEach(([v, label]) => {
+        const opt = el("option", null, label); opt.value = v; paySel.appendChild(opt);
+      });
+      paySel.value = m.paid_plan || "";
+      paySel.title = "付費加注";
+      paySel.addEventListener("change", async () => {
+        const plan = paySel.value;
+        const until = new Date();
+        if (plan === "monthly") until.setMonth(until.getMonth() + 1);
+        else if (plan === "yearly") until.setFullYear(until.getFullYear() + 1);
+        const { error: payErr } = await sb.from("profiles")
+          .update({ paid_plan: plan, paid_until: plan ? until.toISOString() : null, approved: plan ? true : m.approved })
+          .eq("id", m.id);
+        if (payErr) { setMsg("admin-msg", "付費加注失敗：" + friendlyError(payErr)); return; }
+        toast((m.name || m.email) + (plan === "monthly" ? " 已加注月付" : plan === "yearly" ? " 已加注年付" : " 已取消付費加注"));
+        loadMembers();
+      });
+      row.appendChild(paySel);
+      [["續一個月", "monthly"], ["續一年", "yearly"]].forEach(([label, plan]) => {
+        const renewBtn = el("button", "btn small ghost", label);
+        renewBtn.type = "button";
+        renewBtn.addEventListener("click", async () => {
+          const base = m.paid_until && new Date(m.paid_until) > new Date() ? new Date(m.paid_until) : new Date();
+          if (plan === "monthly") base.setMonth(base.getMonth() + 1);
+          else base.setFullYear(base.getFullYear() + 1);
+          const { error: renewErr } = await sb.from("profiles")
+            .update({ paid_plan: plan, paid_until: base.toISOString(), approved: true })
+            .eq("id", m.id);
+          if (renewErr) { setMsg("admin-msg", "續費失敗：" + friendlyError(renewErr)); return; }
+          toast((m.name || m.email) + " 已" + label + "，到期日 " + base.toLocaleDateString("zh-TW"));
+          loadMembers();
+        });
+        row.appendChild(renewBtn);
+      });
+    }
+    list.appendChild(row);
+  }
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  $("tab-login").classList.toggle("active", mode === "login");
+  $("tab-register").classList.toggle("active", mode === "register");
+  $("auth-title").textContent = mode === "login" ? "會員登入" : "會員註冊";
+  $("auth-submit").textContent = mode === "login" ? "登入" : "註冊";
+  $("auth-name-wrap").classList.toggle("hidden", mode !== "register");
+  $("auth-name").required = mode === "register";
+  $("auth-password").autocomplete = mode === "login" ? "current-password" : "new-password";
+  $("auth-form").classList.remove("hidden");
+  $("forgot-form").classList.add("hidden");
+  setMsg("auth-msg", "");
+}
+
+function bindAuthUI() {
+  $("tab-login").addEventListener("click", () => setAuthMode("login"));
+  $("btn-google").addEventListener("click", async () => {
+    if (location.protocol === "file:") {
+      setMsg("auth-msg", "Google 登入只能在連結版使用，檔案版請用 Email 登入。", "err");
+      return;
+    }
+    const { error } = await sb.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: location.origin + location.pathname }
+    });
+    if (error) setMsg("auth-msg", "Google 登入失敗：" + friendlyError(error), "err");
+  });
+  $("tab-register").addEventListener("click", () => setAuthMode("register"));
+  $("link-forgot").addEventListener("click", e => {
+    e.preventDefault();
+    $("auth-form").classList.add("hidden");
+    $("forgot-form").classList.remove("hidden");
+    $("auth-title").textContent = "忘記密碼";
+    setMsg("auth-msg", "");
+  });
+  $("link-back-login").addEventListener("click", e => { e.preventDefault(); setAuthMode("login"); });
+
+  $("auth-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = $("auth-email").value.trim();
+    const password = $("auth-password").value;
+    const btn = $("auth-submit");
+    btn.disabled = true;
+    setMsg("auth-msg", "");
+    try {
+      if (authMode === "register") {
+        const name = $("auth-name").value.trim();
+        if (!name) {
+          setMsg("auth-msg", "請填寫姓名，站長開通時需要分辨會員身分。", "err");
+          $("auth-name").focus();
+          return;
+        }
+        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { name } } });
+        if (error) throw error;
+        if (data.session) {
+          toast("註冊成功");
+          await route(data.session);
+        } else {
+          setMsg("auth-msg", "註冊成功！請到你的信箱點確認信，完成確認後回來登入。登入後請通知站長開通權限。", "ok");
+          setAuthMode("login");
+          $("auth-email").value = email;
+        }
+      } else {
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        await route(data.session);
+      }
+    } catch (err) {
+      setMsg("auth-msg", friendlyError(err));
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  $("forgot-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = $("forgot-email").value.trim();
+    const btn = $("forgot-submit");
+    btn.disabled = true;
+    try {
+      const { error } = await sb.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+      if (error) throw error;
+      setMsg("auth-msg", "重設密碼信已寄到你的 Email，請點信中的連結設定新密碼。", "ok");
+    } catch (err) {
+      setMsg("auth-msg", friendlyError(err));
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+
+  $("recovery-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const password = $("recovery-password").value;
+    const btn = $("recovery-submit");
+    btn.disabled = true;
+    try {
+      const { error } = await sb.auth.updateUser({ password });
+      if (error) throw error;
+      recoveryMode = false;
+      setMsg("recovery-msg", "新密碼設定完成，正在進入…", "ok");
+      const { data } = await sb.auth.getSession();
+      await route(data.session);
+    } catch (err) {
+      setMsg("recovery-msg", friendlyError(err));
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  $("btn-recheck").addEventListener("click", async () => {
+    const { data } = await sb.auth.getSession();
+    await route(data.session);
+  });
+  const doLogout = async () => {
+    await sb.auth.signOut();
+    currentUser = null; currentProfile = null;
+    setAuthMode("login");
+    showView("view-auth");
+  };
+  $("btn-logout").addEventListener("click", doLogout);
+  $("btn-pending-logout").addEventListener("click", doLogout);
+  $("nav-gen").addEventListener("click", () => showPanel("gen"));
+  $("nav-admin").addEventListener("click", () => showPanel("admin"));
+  $("btn-refresh-members").addEventListener("click", loadMembers);
+}
+
+async function init() {
+  const configured =
+    typeof SUPABASE_URL === "string" && SUPABASE_URL.startsWith("https://") &&
+    !SUPABASE_URL.includes("YOUR_") &&
+    typeof SUPABASE_ANON_KEY === "string" && SUPABASE_ANON_KEY.length > 20 &&
+    !SUPABASE_ANON_KEY.includes("YOUR_");
+  if (!configured) { showView("view-setup"); return; }
+  if (!window.supabase || !window.supabase.createClient) {
+    $("error-text").textContent = "會員系統程式載入失敗（可能是網路或 CDN 問題），請檢查網路後重新整理頁面。";
+    showView("view-error");
+    return;
+  }
+  try {
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  } catch (e) {
+    $("error-text").textContent = "會員系統初始化失敗，請確認設定區的 Project URL 與 anon key 是否正確。";
+    showView("view-error");
+    return;
+  }
+  bindAuthUI();
+  /* Google 登入後台未啟用前先隱藏按鈕，避免會員按了報錯；啟用後自動出現 */
+  fetch(SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: SUPABASE_ANON_KEY } })
+    .then(r => r.json())
+    .then(s => { if (!(s && s.external && s.external.google)) $("btn-google").style.display = "none"; })
+    .catch(() => { $("btn-google").style.display = "none"; });
+  sb.auth.onAuthStateChange(async (event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      recoveryMode = true;
+      showView("view-recovery");
+      return;
+    }
+    if (event === "SIGNED_OUT") {
+      currentUser = null; currentProfile = null;
+      if (!recoveryMode) showView("view-auth");
+    }
+  });
+  try {
+    const { data, error } = await sb.auth.getSession();
+    if (error) throw error;
+    await route(data.session);
+  } catch (e) {
+    $("error-text").textContent = "連上會員系統失敗：" + friendlyError(e) + " 請重新整理頁面再試。";
+    showView("view-error");
+  }
+}
+
+if (typeof document !== "undefined") {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+}
+/* 供自動化測試匯出核心邏輯（瀏覽器中不影響運作） */
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { DATA, buildLayers, adapt, explain, tr };
+}
+
+document.querySelectorAll(".pw-eye").forEach(btn => btn.addEventListener("click", () => { const inp = document.getElementById(btn.dataset.pw); const show = inp.type === "password"; inp.type = show ? "text" : "password"; btn.textContent = show ? "👁️" : "🙈"; }));
+</script>
+</body>
+</html>
