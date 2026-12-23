@@ -364,50 +364,48 @@
   .card { transform:translateZ(0); }
   details.sec { box-shadow:0 8px 0 rgba(196,154,42,.28),0 28px 54px rgba(120,90,20,.24),inset 0 1px 0 #fff !important; }
 
-  /* 夏蒂紗深藍金主題（2026-12-23）：系統配置與會員版相同，品牌視覺改深藍絲絨＋香檳金 */
-  body { background:#050f26 !important; color:#f3e5c0 !important; }
+  /* 夏蒂紗珍珠白主題（2026-12-23 使用者指定背景圖）：白西裝人物＋白色機器人背景，珍珠白＋香檳金 */
+  body { background:#f7f3ea !important; color:#4a3808 !important; }
   body::before { background:
-      radial-gradient(760px 420px at 12% -6%, rgba(212,175,55,.30), transparent 60%),
-      radial-gradient(680px 460px at 92% 4%, rgba(245,214,123,.16), transparent 62%),
-      radial-gradient(900px 620px at 50% 112%, rgba(30,64,175,.35), transparent 65%),
-      linear-gradient(165deg,#04102e 0%,#071a44 48%,#0a2456 78%,#050f26 100%) !important; }
-  body::after { opacity:.16 !important; }
+      linear-gradient(180deg, rgba(255,252,246,.42) 0%, rgba(255,252,246,.18) 34%, rgba(247,243,234,.55) 78%, rgba(247,243,234,.88) 100%),
+      url("bg-xiadisha.jpg") center 12% / cover no-repeat !important; }
+  body::after { display:none !important; }
+  .footer { color:#7a5c14 !important; text-shadow:0 1px 8px rgba(255,255,255,.95); }
   .wrap { padding-top:26px !important; }
   .brand { display:block !important; }
   .brand .logo { font-size:40px !important;
-    background:linear-gradient(92deg,#f7e08b 0%,#e9c766 35%,#d4af37 62%,#fff2c4 100%) !important;
+    background:linear-gradient(92deg,#8a5f00 0%,#c9971c 35%,#e9c766 62%,#8a5f00 100%) !important;
     -webkit-background-clip:text !important; background-clip:text !important; color:transparent !important;
-    text-shadow:none !important; filter:drop-shadow(0 3px 10px rgba(212,175,55,.45)); }
-  .brand .sub { color:#e8d5a8 !important; }
-  .brand .tag { color:#c9b083 !important; }
+    text-shadow:none !important; filter:drop-shadow(0 2px 6px rgba(255,255,255,.9)); }
+  .brand .sub { color:#6b4e08 !important; text-shadow:0 1px 8px rgba(255,255,255,.95); }
+  .brand .tag { color:#8a6d2f !important; text-shadow:0 1px 8px rgba(255,255,255,.95); }
   body,.card,.card p,.hint,.note,.muted,label,.sec summary,.chip,.tabs button,.navtabs button,.member,.topbar,
-  input[type="email"],input[type="password"],input[type="text"],select,textarea { color:#f3e5c0 !important; }
-  .hint,.note,.muted,.card p { color:#d8c491 !important; }
-  .card { background:linear-gradient(165deg,rgba(13,32,74,.88),rgba(7,20,52,.82)) !important;
-    border:1px solid rgba(212,175,55,.55) !important;
-    box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,242,196,.25),0 0 54px rgba(212,175,55,.14) !important; }
-  .card h2 { background:linear-gradient(92deg,#f7e08b,#e9c766 50%,#d4af37) !important;
-    -webkit-background-clip:text !important; background-clip:text !important; color:transparent !important;
-    filter:drop-shadow(0 2px 6px rgba(212,175,55,.35)) !important; }
-  details.sec { background:linear-gradient(165deg,rgba(13,32,74,.82),rgba(7,20,52,.78)) !important;
-    border:1px solid rgba(212,175,55,.45) !important;
-    box-shadow:0 22px 48px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,242,196,.18) !important; }
-  details.sec > summary { background:linear-gradient(180deg,rgba(255,242,196,.10),rgba(255,242,196,.02)) !important; }
-  .chip,.tabs button,.navtabs button { background:linear-gradient(165deg,rgba(20,44,96,.92),rgba(10,26,62,.92)) !important;
-    border-color:rgba(212,175,55,.55) !important;
-    box-shadow:0 5px 0 rgba(90,64,8,.65),0 14px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,242,196,.25) !important; }
+  input[type="email"],input[type="password"],input[type="text"],select,textarea { color:#4a3808 !important; }
+  .hint,.note,.muted,.card p { color:#7a5c14 !important; }
+  .card { background:linear-gradient(165deg,rgba(255,253,248,.90),rgba(250,244,230,.84)) !important;
+    border:1px solid rgba(201,151,28,.65) !important;
+    box-shadow:0 30px 70px rgba(140,105,30,.28),inset 0 1px 0 #fff,0 0 54px rgba(233,199,102,.22) !important;
+    backdrop-filter:blur(6px); }
+  .card h2 { background:linear-gradient(92deg,#8a5f00,#c9971c 50%,#8a5f00) !important;
+    -webkit-background-clip:text !important; background-clip:text !important; color:transparent !important; }
+  details.sec { background:linear-gradient(165deg,rgba(255,253,248,.88),rgba(250,244,230,.82)) !important;
+    border:1px solid rgba(201,151,28,.55) !important;
+    box-shadow:0 22px 48px rgba(140,105,30,.22),inset 0 1px 0 #fff !important; backdrop-filter:blur(6px); }
+  details.sec > summary { background:linear-gradient(180deg,rgba(233,199,102,.22),rgba(233,199,102,.06)) !important; }
+  .chip,.tabs button,.navtabs button { background:linear-gradient(165deg,rgba(255,255,255,.94),rgba(250,242,224,.94)) !important;
+    border-color:rgba(201,151,28,.6) !important; }
   .chip.on,.tabs button.active,.navtabs button.active {
     background:linear-gradient(180deg,#ffe9a8,#f5c542 55%,#d4a017) !important; color:#4a3200 !important; }
   input[type="email"],input[type="password"],input[type="text"],select,textarea {
-    background:linear-gradient(165deg,rgba(6,16,42,.92),rgba(9,24,58,.92)) !important;
-    border:1px solid rgba(212,175,55,.55) !important;
-    box-shadow:inset 0 3px 10px rgba(0,0,0,.45),0 1px 0 rgba(255,242,196,.15) !important; }
+    background:linear-gradient(165deg,#ffffff,#fdf8ec) !important;
+    border:1px solid rgba(201,151,28,.65) !important;
+    box-shadow:inset 0 3px 10px rgba(160,120,40,.14),0 1px 0 #fff !important; }
   ::placeholder { color:#a68d55 !important; }
-  .topbar { background:linear-gradient(165deg,rgba(13,32,74,.92),rgba(7,20,52,.88)) !important;
-    border:1px solid rgba(212,175,55,.5) !important; }
-  .member,.shotcard { background:linear-gradient(165deg,rgba(16,38,86,.9),rgba(8,22,56,.9)) !important; }
-  a,.ghost { color:#f0c75e !important; }
-  .spinner { border-top-color:#e9c766 !important; }
+  .topbar { background:linear-gradient(165deg,rgba(255,253,248,.92),rgba(250,244,230,.88)) !important;
+    border:1px solid rgba(201,151,28,.55) !important; }
+  .member,.shotcard { background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(250,244,230,.9)) !important; }
+  a,.ghost { color:#8a5f00 !important; }
+  .spinner { border-top-color:#c9971c !important; }
 </style>
 </head>
 <body>
