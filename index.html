@@ -1574,6 +1574,27 @@ async function loadMembers() {
         });
         row.appendChild(renewBtn);
       });
+      if (currentProfile && currentProfile.is_owner) {
+        const edBtn = el("button", "btn small ghost", m.is_editor ? "取消小編" : "設為小編");
+        edBtn.type = "button";
+        edBtn.addEventListener("click", async () => {
+          edBtn.disabled = true;
+          edBtn.textContent = "處理中…";
+          const { error: edErr } = await sb.from("profiles")
+            .update({ is_editor: !m.is_editor, approved: true })
+            .eq("id", m.id);
+          if (edErr) {
+            const full = /editor limit/i.test(edErr.message || "");
+            setMsg("admin-msg", full ? "小編名額已滿（最多 2 位），請先取消一位小編。" : "小編設定失敗：" + friendlyError(edErr));
+            edBtn.disabled = false;
+            edBtn.textContent = m.is_editor ? "取消小編" : "設為小編";
+            return;
+          }
+          toast((m.name || m.email) + (m.is_editor ? " 已取消小編" : " 已設為小編"));
+          loadMembers();
+        });
+        row.appendChild(edBtn);
+      }
     }
     list.appendChild(row);
   }
